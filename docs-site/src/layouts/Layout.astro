@@ -4,8 +4,9 @@ import { components } from '../data/components';
 
 interface Props {
   title: string;
+  noSidebar?: boolean;
 }
-const { title } = Astro.props;
+const { title, noSidebar = false } = Astro.props;
 const path = Astro.url.pathname;
 const categories = [...new Set(components.map((c) => c.category))];
 ---
@@ -49,44 +50,46 @@ const categories = [...new Set(components.map((c) => c.category))];
       </nav>
     </header>
 
-    <div class="shell">
-      <aside class="sidebar">
-        <div class="sidebar__section-title">GUIDES & OUTILS</div>
-        <div class="sidebar__shortcuts">
-          <a href="/" class={`sidebar__shortcut ${path === '/' ? 'active' : ''}`}>
-            <span class="shortcut-icon">⚡</span>
-            <span>Démarrer avec Sirius</span>
-          </a>
-          <a href="/icones/" class={`sidebar__shortcut ${path.startsWith('/icones') ? 'active' : ''}`}>
-            <span class="shortcut-icon">✨</span>
-            <span>555 Icônes Officielles</span>
-            <span class="badge-mini">555</span>
-          </a>
-        </div>
-
-        <div class="sidebar__divider"></div>
-
-        <div class="sidebar__section-title">COMPOSANTS UI ({components.length})</div>
-        {categories.map((cat) => (
-          <div class="sidebar__group">
-            <h2 class="sidebar__title">{cat}</h2>
-            <ul>
-              {components
-                .filter((c) => c.category === cat)
-                .map((c) => (
-                  <li>
-                    <a
-                      href={`/composants/${c.slug}/`}
-                      aria-current={path.startsWith(`/composants/${c.slug}`) ? 'page' : undefined}
-                    >
-                      {c.name}
-                    </a>
-                  </li>
-                ))}
-            </ul>
+    <div class={`shell ${noSidebar ? 'shell--no-sidebar' : ''}`}>
+      {!noSidebar && (
+        <aside class="sidebar">
+          <div class="sidebar__section-title">GUIDES & OUTILS</div>
+          <div class="sidebar__shortcuts">
+            <a href="/" class={`sidebar__shortcut ${path === '/' ? 'active' : ''}`}>
+              <span class="shortcut-icon">⚡</span>
+              <span>Démarrer avec Sirius</span>
+            </a>
+            <a href="/icones/" class={`sidebar__shortcut ${path.startsWith('/icones') ? 'active' : ''}`}>
+              <span class="shortcut-icon">✨</span>
+              <span>555 Icônes Officielles</span>
+              <span class="badge-mini">555</span>
+            </a>
           </div>
-        ))}
-      </aside>
+
+          <div class="sidebar__divider"></div>
+
+          <div class="sidebar__section-title">COMPOSANTS UI ({components.length})</div>
+          {categories.map((cat) => (
+            <div class="sidebar__group">
+              <h2 class="sidebar__title">{cat}</h2>
+              <ul>
+                {components
+                  .filter((c) => c.category === cat)
+                  .map((c) => (
+                    <li>
+                      <a
+                        href={`/composants/${c.slug}/`}
+                        aria-current={path.startsWith(`/composants/${c.slug}`) ? 'page' : undefined}
+                      >
+                        {c.name}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </aside>
+      )}
 
       <main class="content">
         <slot />
@@ -207,6 +210,7 @@ const categories = [...new Set(components.map((c) => c.category))];
   }
 
   .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: calc(100vh - 56px); }
+  .shell--no-sidebar { display: block; width: 100%; }
   @media (max-width: 840px) { .shell { grid-template-columns: 1fr; } }
 
   .sidebar {
@@ -280,6 +284,23 @@ const categories = [...new Set(components.map((c) => c.category))];
     border-left: 2px solid #10b981;
   }
 
-  .content { padding: 40px 48px 96px; max-width: 1120px; }
-  @media (max-width: 840px) { .content { padding: 24px 20px 64px; } }
+  .content {
+    padding: 40px 48px 96px;
+    max-width: 1280px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .shell--no-sidebar .content {
+    max-width: 1360px;
+    padding: 0 40px 96px;
+  }
+  @media (max-width: 840px) {
+    .content,
+    .shell--no-sidebar .content {
+      padding: 24px 20px 64px;
+      max-width: 100%;
+    }
+  }
 </style>
