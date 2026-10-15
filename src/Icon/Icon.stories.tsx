@@ -1,36 +1,40 @@
 import React, { useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Icon } from './Icon';
-import { SIRIUS_ICONS, ICON_ALIASES } from './sirius-icons';
+import { ICON_ALIASES } from './sirius-icons';
+import { SHOPIFY_REDESIGN_ICONS } from './shopify-icons';
 
 const meta = {
   title: 'All Components/Icon',
   component: Icon,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
-  args: { name: 'commandes', size: 20 },
+  args: { name: 'home', size: 22 },
 } satisfies Meta<typeof Icon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const TOUS = Object.keys(SIRIUS_ICONS).sort();
-const PLEINS = TOUS.filter((n) => n.endsWith('-filled'));
+const SHOPIFY_ALL = Object.keys(SHOPIFY_REDESIGN_ICONS).sort();
+const SHOPIFY_NEW = SHOPIFY_ALL.filter((n) => SHOPIFY_REDESIGN_ICONS[n].isNewRedesign);
+const PLEINS = SHOPIFY_ALL.filter((n) => n.endsWith('-filled'));
 const ALIAS = Object.keys(ICON_ALIASES).sort();
 
-type Filtre = 'tous' | 'pleins' | 'contours' | 'alias';
+type Filtre = 'nouvelles' | 'toutes' | 'pleins' | 'contours' | 'alias';
 
 function Galerie() {
   const [q, setQ] = useState('');
-  const [filtre, setFiltre] = useState<Filtre>('tous');
+  const [filtre, setFiltre] = useState<Filtre>('nouvelles');
   const [copie, setCopie] = useState<string | null>(null);
 
   const liste = useMemo(() => {
     const base =
-      filtre === 'pleins' ? PLEINS
-      : filtre === 'contours' ? TOUS.filter((n) => !n.endsWith('-filled'))
+      filtre === 'nouvelles' ? SHOPIFY_NEW
+      : filtre === 'toutes' ? SHOPIFY_ALL
+      : filtre === 'pleins' ? PLEINS
+      : filtre === 'contours' ? SHOPIFY_ALL.filter((n) => !n.endsWith('-filled'))
       : filtre === 'alias' ? ALIAS
-      : TOUS;
+      : SHOPIFY_NEW;
     const t = q.trim().toLowerCase();
     return t ? base.filter((n) => n.includes(t)) : base;
   }, [q, filtre]);
@@ -48,14 +52,15 @@ function Galerie() {
       onClick={() => setFiltre(v)}
       aria-pressed={filtre === v}
       style={{
-        padding: '5px 12px',
+        padding: '6px 14px',
         fontSize: 13,
         cursor: 'pointer',
-        borderRadius: 'var(--sirius-radius-sm)',
-        border: '1px solid var(--sirius-border)',
-        background: filtre === v ? 'var(--sirius-primary-surface)' : 'var(--sirius-surface)',
-        color: filtre === v ? 'var(--sirius-primary)' : 'var(--sirius-text)',
-        fontWeight: filtre === v ? 500 : 400,
+        borderRadius: 'var(--sirius-radius-sm, 6px)',
+        border: '1px solid var(--sirius-border, #e1e3e5)',
+        background: filtre === v ? 'var(--sirius-primary-surface, #e8f5e9)' : 'var(--sirius-surface, #ffffff)',
+        color: filtre === v ? 'var(--sirius-primary, #008060)' : 'var(--sirius-text, #202223)',
+        fontWeight: filtre === v ? 600 : 400,
+        transition: 'all 0.15s ease',
       }}
     >
       {texte}
@@ -68,33 +73,33 @@ function Galerie() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Chercher une icone"
-          aria-label="Chercher une icone"
+          placeholder="Chercher une icône (ex: home, order, product, search...)"
+          aria-label="Chercher une icône"
           style={{
-            flex: '1 1 220px',
-            padding: '6px 10px',
+            flex: '1 1 240px',
+            padding: '7px 12px',
             fontSize: 13,
-            color: 'var(--sirius-text)',
-            background: 'var(--sirius-surface)',
-            border: '1px solid var(--sirius-border)',
-            borderRadius: 'var(--sirius-radius-sm)',
+            color: 'var(--sirius-text, #202223)',
+            background: 'var(--sirius-surface, #ffffff)',
+            border: '1px solid var(--sirius-border, #e1e3e5)',
+            borderRadius: 'var(--sirius-radius-sm, 6px)',
           }}
         />
-        {onglet('tous', `Toutes ${TOUS.length}`)}
-        {onglet('contours', `Contours ${TOUS.length - PLEINS.length}`)}
-        {onglet('pleins', `Pleines ${PLEINS.length}`)}
-        {onglet('alias', `Alias ${ALIAS.length}`)}
+        {onglet('nouvelles', `✨ Nouveau Redesign 2026 (${SHOPIFY_NEW.length})`)}
+        {onglet('toutes', `Toutes Shopify (${SHOPIFY_ALL.length})`)}
+        {onglet('alias', `Alias SKS (${ALIAS.length})`)}
+        {onglet('pleins', `Pleines (${PLEINS.length})`)}
       </div>
 
-      <p style={{ margin: '0 0 12px', fontSize: 12, color: 'var(--sirius-text-subdued)' }}>
-        {liste.length} resultat{liste.length > 1 ? 's' : ''}. Clique sur une icone pour copier son nom.
+      <p style={{ margin: '0 0 16px', fontSize: 13, color: 'var(--sirius-text-subdued, #6d7175)' }}>
+        {liste.length} résultat{liste.length > 1 ? 's' : ''}. Cliquez sur une icône pour copier son code d'utilisation.
       </p>
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(128px, 1fr))',
-          gap: 8,
+          gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))',
+          gap: 10,
         }}
       >
         {liste.map((nom) => (
@@ -102,31 +107,32 @@ function Galerie() {
             key={nom}
             type="button"
             onClick={() => copier(nom)}
-            title={`Copier « ${nom} »`}
+            title={`Copier <Icon name="${nom}" />`}
             style={{
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: 6,
-              padding: '12px 6px',
+              gap: 8,
+              padding: '14px 8px',
               cursor: 'pointer',
-              background: copie === nom ? 'var(--sirius-primary-surface)' : 'var(--sirius-surface)',
-              border: `1px solid ${copie === nom ? 'var(--sirius-primary)' : 'var(--sirius-border)'}`,
-              borderRadius: 'var(--sirius-radius-base)',
-              color: 'var(--sirius-text)',
-              transition: 'var(--sirius-transition)',
+              background: copie === nom ? 'var(--sirius-primary-surface, #e8f5e9)' : 'var(--sirius-surface, #ffffff)',
+              border: `1px solid ${copie === nom ? 'var(--sirius-primary, #008060)' : 'var(--sirius-border, #e1e3e5)'}`,
+              borderRadius: 'var(--sirius-radius-base, 8px)',
+              color: 'var(--sirius-text, #202223)',
+              transition: 'all 0.15s ease',
             }}
           >
             <Icon name={nom} size={22} />
             <span
               style={{
-                fontSize: 10,
+                fontSize: 11,
                 lineHeight: 1.3,
                 wordBreak: 'break-all',
-                color: copie === nom ? 'var(--sirius-primary)' : 'var(--sirius-text-subdued)',
+                color: copie === nom ? 'var(--sirius-primary, #008060)' : 'var(--sirius-text-subdued, #6d7175)',
+                fontWeight: copie === nom ? 600 : 400,
               }}
             >
-              {copie === nom ? 'copie' : nom}
+              {copie === nom ? 'Copié !' : nom}
             </span>
           </button>
         ))}
@@ -136,27 +142,79 @@ function Galerie() {
 }
 
 /**
- * Les 605 glyphes du jeu Sirius. Cherche, filtre, clique pour copier le nom
- * a coller dans `<Icon name="..." />`.
+ * Galerie complète des 651 icônes du dashboard marchand Shopify 2026,
+ * avec filtre prioritaire sur les 208 nouvelles icônes du Redesign.
  */
 export const Galerie_: Story = {
-  name: 'Galerie',
+  name: 'Galerie Redesign 2026',
   render: () => <Galerie />,
 };
 
-/** L'icone herite de la couleur du texte : aucune couleur en dur. */
+/**
+ * Aperçu des icônes clés du nouveau menu latéral marchand (2026).
+ */
+export const NouveauMenuLateralShopify: Story = {
+  name: 'Menu Latéral Shopify 2026',
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 8,
+        maxWidth: 260,
+        padding: 16,
+        background: '#1a1a1a',
+        borderRadius: 10,
+        color: '#ffffff',
+      }}
+    >
+      <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#8c8c8c', letterSpacing: '0.05em', marginBottom: 4 }}>
+        Navigation Marchand Redesign
+      </div>
+      {[
+        ['home', 'Accueil (Home)'],
+        ['order', 'Commandes (Orders)'],
+        ['product', 'Produits (Products)'],
+        ['person', 'Clients (Customers)'],
+        ['discount', 'Promotions (Discounts)'],
+        ['chart-vertical', 'Statistiques (Analytics)'],
+        ['theme-template', 'Boutique en ligne (Store)'],
+        ['settings', 'Paramètres (Settings)'],
+      ].map(([icon, label]) => (
+        <div
+          key={icon}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '8px 12px',
+            borderRadius: 6,
+            background: icon === 'home' ? 'rgba(255,255,255,0.1)' : 'transparent',
+            cursor: 'pointer',
+            fontSize: 13,
+          }}
+        >
+          <Icon name={icon} size={18} />
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** L'icône hérite de la couleur du texte (currentColor) : aucune couleur codée en dur. */
 export const Couleur: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
+    <div style={{ display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap' }}>
       {[
-        ['var(--sirius-text)', 'texte'],
-        ['var(--sirius-primary)', 'primaire'],
-        ['var(--sirius-critical)', 'critique'],
-        ['var(--sirius-wave)', 'wave'],
-        ['var(--sirius-om)', 'orange money'],
+        ['var(--sirius-text, #202223)', 'texte'],
+        ['var(--sirius-primary, #008060)', 'primaire'],
+        ['var(--sirius-critical, #d72c0d)', 'critique'],
+        ['#00adef', 'wave'],
+        ['#ff7900', 'orange money'],
       ].map(([c, l]) => (
-        <span key={l} style={{ color: c, display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
-          <Icon name="commandes" size={20} />
+        <span key={l} style={{ color: c, display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+          <Icon name="order" size={20} />
           {l}
         </span>
       ))}
@@ -164,28 +222,14 @@ export const Couleur: Story = {
   ),
 };
 
-/** Contour et plein, la paire que le jeu precedent n'avait pas. */
-export const ContourEtPlein: Story = {
-  render: () => (
-    <div style={{ display: 'grid', gap: 10 }}>
-      {['commandes', 'produits', 'paiements', 'clients', 'reglages', 'boutiques'].map((n) => (
-        <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: 13 }}>
-          <Icon name={n} size={20} />
-          <Icon name={`${n}-filled`} size={20} />
-          <code style={{ color: 'var(--sirius-text-subdued)' }}>{n}</code>
-        </div>
-      ))}
-    </div>
-  ),
-};
-
+/** Tailles responsives et harmonisées. */
 export const Tailles: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-      {[12, 14, 16, 20, 24, 32].map((s) => (
-        <span key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, fontSize: 11 }}>
-          <Icon name="commandes" size={s} />
-          {s}
+    <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
+      {[14, 16, 20, 24, 32].map((s) => (
+        <span key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, fontSize: 11, color: '#6d7175' }}>
+          <Icon name="product" size={s} />
+          {s}px
         </span>
       ))}
     </div>

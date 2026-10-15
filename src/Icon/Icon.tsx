@@ -1,58 +1,66 @@
 import React from 'react';
 import * as PolarisIcons from '@shopify/polaris-icons';
 import { SIRIUS_ICONS, ICON_ALIASES } from './sirius-icons';
+import { SHOPIFY_REDESIGN_ICONS, type ShopifyIconEntry } from './shopify-icons';
 
 type PolarisComponent = React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 
-/** Mapping explicite pour les alias historiques SKS / français vers Polaris */
-const POLARIS_EXPLICIT_MAP: Record<string, PolarisComponent> = {
-  // Navigation principale
-  dashboard: PolarisIcons.HomeIcon,
-  home: PolarisIcons.HomeIcon,
-  accueil: PolarisIcons.HomeIcon,
-  commandes: PolarisIcons.OrderIcon,
-  orders: PolarisIcons.OrderIcon,
-  produits: PolarisIcons.ProductIcon,
-  products: PolarisIcons.ProductIcon,
-  clients: PolarisIcons.PersonIcon,
-  customers: PolarisIcons.PersonIcon,
-  promotions: PolarisIcons.DiscountIcon,
-  discounts: PolarisIcons.DiscountIcon,
-  promo: PolarisIcons.DiscountIcon,
-  templates: PolarisIcons.ThemeTemplateIcon,
-  themes: PolarisIcons.ThemeTemplateIcon,
-  reglages: PolarisIcons.SettingsIcon,
-  settings: PolarisIcons.SettingsIcon,
-  paiements: PolarisIcons.PaymentFilledIcon || PolarisIcons.CreditCardIcon,
-  categories: PolarisIcons.CollectionIcon,
-  boutiques: PolarisIcons.StoreIcon,
-  utilisateurs: PolarisIcons.PersonIcon,
-  facturation: PolarisIcons.OrderDraftIcon,
-  inactivite: PolarisIcons.ProfileIcon,
-
-  // Contrôles & UI
-  search: PolarisIcons.SearchIcon,
-  recherche: PolarisIcons.SearchIcon,
-  menu: PolarisIcons.MenuIcon,
-  sidebar: PolarisIcons.LayoutSidebarLeftIcon,
-  cloche: PolarisIcons.NotificationIcon,
-  notifications: PolarisIcons.NotificationIcon,
-  plus: PolarisIcons.PlusIcon,
-  ia: PolarisIcons.WandIcon,
-  delete: PolarisIcons.DeleteIcon,
-  trash: PolarisIcons.DeleteIcon,
-  edit: PolarisIcons.EditIcon,
-  calendar: PolarisIcons.CalendarIcon,
-  check: PolarisIcons.CheckIcon,
+/** Mapping explicite pour les alias historiques SKS / français vers les noms d'icônes standard */
+const ICON_NAME_MAP: Record<string, string> = {
+  dashboard: 'home',
+  accueil: 'home',
+  commandes: 'order',
+  produits: 'product',
+  clients: 'person',
+  promotions: 'discount',
+  promo: 'discount',
+  templates: 'theme-template',
+  themes: 'theme-template',
+  reglages: 'settings',
+  paiements: 'payment',
+  categories: 'collection',
+  boutiques: 'store',
+  utilisateurs: 'person',
+  facturation: 'order-draft',
+  inactivite: 'profile',
+  recherche: 'search',
+  cloche: 'notification',
+  notifications: 'notification',
+  ia: 'wand',
+  trash: 'delete',
 };
 
 /**
- * Index dynamique de l'ensemble des 534+ icônes officielles Shopify Polaris.
- * Permet la résolution par :
- * - Nom direct du composant (ex: 'OrderIcon', 'ProductIcon')
- * - Nom sans suffixe (ex: 'Order', 'Product')
- * - Kebab-case (ex: 'alert-circle', 'arrows-in-horizontal', 'apps-filled')
- * - Minuscules (ex: 'order', 'product', 'home')
+ * Résout une icône directement issue du nouveau redesign officiel Shopify Admin (Polaris 2.0 CDN).
+ */
+export function resolveShopifyRedesignIcon(name: string): ShopifyIconEntry | undefined {
+  if (!name) return undefined;
+
+  // 1. Mapping explicite SKS
+  const explicit = ICON_NAME_MAP[name] || ICON_NAME_MAP[name.toLowerCase()];
+  if (explicit && SHOPIFY_REDESIGN_ICONS[explicit]) {
+    return SHOPIFY_REDESIGN_ICONS[explicit];
+  }
+
+  // 2. Recherche directe
+  if (SHOPIFY_REDESIGN_ICONS[name]) return SHOPIFY_REDESIGN_ICONS[name];
+  const lower = name.toLowerCase();
+  if (SHOPIFY_REDESIGN_ICONS[lower]) return SHOPIFY_REDESIGN_ICONS[lower];
+
+  // 3. Via ICON_ALIASES
+  const alias = ICON_ALIASES[name] || ICON_ALIASES[lower];
+  if (alias && SHOPIFY_REDESIGN_ICONS[alias]) return SHOPIFY_REDESIGN_ICONS[alias];
+
+  // 4. Kebab-case depuis PascalCase (ex: AlertCircleIcon -> alert-circle)
+  const baseName = name.replace(/Icon$/, '');
+  const kebab = baseName.replace(/[A-Z]/g, (letter, idx) => (idx > 0 ? '-' : '') + letter.toLowerCase());
+  if (SHOPIFY_REDESIGN_ICONS[kebab]) return SHOPIFY_REDESIGN_ICONS[kebab];
+
+  return undefined;
+}
+
+/**
+ * Index dynamique de l'ensemble des icônes Polaris du package npm (fallback).
  */
 const POLARIS_INDEX: Record<string, PolarisComponent> = {};
 
@@ -66,47 +74,21 @@ for (const [key, comp] of Object.entries(PolarisIcons)) {
     POLARIS_INDEX[baseName] = fn;
     POLARIS_INDEX[baseName.toLowerCase()] = fn;
 
-    // Convertit PascalCase en kebab-case (ex: AlertCircle -> alert-circle)
     const kebab = baseName.replace(/[A-Z]/g, (letter, idx) => (idx > 0 ? '-' : '') + letter.toLowerCase());
     POLARIS_INDEX[kebab] = fn;
   }
 }
 
-/**
- * Résout une icône Polaris à partir de son nom, d'un alias ou d'une variante.
- */
 export function resolvePolarisIcon(name: string): PolarisComponent | undefined {
   if (!name) return undefined;
-
-  // 1. Correspondance explicite (alias SKS / français prioritaires)
-  if (POLARIS_EXPLICIT_MAP[name]) return POLARIS_EXPLICIT_MAP[name];
-
-  const resolvedAlias = ICON_ALIASES[name];
-  if (resolvedAlias && POLARIS_EXPLICIT_MAP[resolvedAlias]) {
-    return POLARIS_EXPLICIT_MAP[resolvedAlias];
-  }
-
-  // 2. Recherche directe dans l'index Polaris global (nom exact ou minuscules)
   if (POLARIS_INDEX[name]) return POLARIS_INDEX[name];
   if (POLARIS_INDEX[name.toLowerCase()]) return POLARIS_INDEX[name.toLowerCase()];
-
-  // 3. Recherche via l'alias Sirius dans l'index Polaris
-  if (resolvedAlias) {
-    if (POLARIS_INDEX[resolvedAlias]) return POLARIS_INDEX[resolvedAlias];
-    if (POLARIS_INDEX[resolvedAlias.toLowerCase()]) return POLARIS_INDEX[resolvedAlias.toLowerCase()];
-  }
-
-  // 4. Recherche avec ajout du suffixe Icon
-  if (!name.endsWith('Icon') && !name.endsWith('icon')) {
-    const withIcon = `${name}Icon`;
-    if (POLARIS_INDEX[withIcon]) return POLARIS_INDEX[withIcon];
-    if (POLARIS_INDEX[withIcon.toLowerCase()]) return POLARIS_INDEX[withIcon.toLowerCase()];
-  }
-
+  const alias = ICON_ALIASES[name];
+  if (alias && POLARIS_INDEX[alias]) return POLARIS_INDEX[alias];
   return undefined;
 }
 
-/** Nom d'une icone du jeu Sirius / Polaris */
+/** Nom d'une icone du jeu Sirius / Shopify */
 export type IconName = string;
 
 export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
@@ -117,12 +99,49 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 }
 
 /**
- * Composant Icon officiel Sirius UI intégrant les 534+ icônes Shopify Polaris.
- * - viewBox: 0 0 20 20
- * - fill: "currentColor" (hérite des couleurs CSS, hover, états actifs et thèmes)
- * - Résolution dynamique de toutes les icônes Polaris + fallback fluide sur les glyphes Sirius UI.
+ * Composant Icon officiel Sirius UI intégrant les 651 icônes du nouveau dashboard marchand Shopify 2026.
+ * - Priorité 1 : Vraies icônes du nouveau redesign Shopify Admin (0 0 16 16, trait moderne fin).
+ * - Priorité 2 : Bibliothèque Polaris complète.
+ * - Priorité 3 : Glyphes vectoriels historiques Sirius.
  */
 export function Icon({ name, size = 20, className, style, ...props }: IconProps) {
+  // 1. Recherche dans les nouvelles icônes du redesign Shopify
+  const shopifyIcon = resolveShopifyRedesignIcon(name);
+  if (shopifyIcon) {
+    const isRedesign = shopifyIcon.isNewRedesign;
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox={shopifyIcon.viewBox}
+        xmlns="http://www.w3.org/2000/svg"
+        className={`sirius-icon ${isRedesign ? 'sirius-icon--shopify-redesign' : ''} ${className || ''}`.trim()}
+        style={{
+          display: 'inline-block',
+          verticalAlign: 'middle',
+          color: 'inherit',
+          ...(isRedesign
+            ? {
+                fill: 'none',
+                stroke: 'currentColor',
+                strokeLinecap: 'round',
+                strokeLinejoin: 'round',
+                strokeWidth: 1.5,
+              }
+            : {
+                fill: 'currentColor',
+              }),
+          ...style,
+        }}
+        aria-hidden="true"
+        focusable="false"
+        dangerouslySetInnerHTML={{ __html: shopifyIcon.inner }}
+        {...props}
+      />
+    );
+  }
+
+  // 2. Fallback Polaris React Components
   const PolarisComp = resolvePolarisIcon(name);
   if (PolarisComp) {
     return (
@@ -138,6 +157,7 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
     );
   }
 
+  // 3. Fallback glyphes vectoriels historiques
   const glyph = SIRIUS_ICONS[name] || SIRIUS_ICONS[ICON_ALIASES[name]];
   if (!glyph) return null;
 
@@ -167,8 +187,9 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
   );
 }
 
-// Ré-export de l'ensemble des icônes individuelles et du namespace Polaris
+// Ré-export des icônes Polaris et de la base de données du redesign
 export * as PolarisIcons from '@shopify/polaris-icons';
 export * from '@shopify/polaris-icons';
+export { SHOPIFY_REDESIGN_ICONS } from './shopify-icons';
 
 export default Icon;
