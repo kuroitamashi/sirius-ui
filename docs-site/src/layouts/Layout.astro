@@ -28,12 +28,17 @@ const categories = [...new Set(components.map((c) => c.category))];
         <a class="brand" href="/">
           <span class="brand__mark">S</span>
           <span class="brand__text">Sirius&nbsp;UI</span>
-          <span class="brand__tag">Design System</span>
+          <span class="brand__tag">Docs</span>
         </a>
+        <div class="topbar__search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Rechercher des composants, icônes, guides..." readonly />
+          <kbd class="search-kbd">⌘K</kbd>
+        </div>
       </div>
 
       <nav class="topbar__nav">
-        <a href="/" class={path === '/' ? 'active' : ''}>Accueil</a>
+        <a href="/" class={path === '/' ? 'active' : ''}>Aperçu</a>
         <a href="/composants/button/" class={path.startsWith('/composants/') ? 'active' : ''}>
           Composants <span class="nav-count">{components.length}</span>
         </a>
@@ -46,20 +51,22 @@ const categories = [...new Set(components.map((c) => c.category))];
 
     <div class="shell">
       <aside class="sidebar">
+        <div class="sidebar__section-title">GUIDES & OUTILS</div>
         <div class="sidebar__shortcuts">
           <a href="/" class={`sidebar__shortcut ${path === '/' ? 'active' : ''}`}>
-            <span>🏠</span>
-            <span>Vue d'ensemble</span>
+            <span class="shortcut-icon">⚡</span>
+            <span>Démarrer avec Sirius</span>
           </a>
           <a href="/icones/" class={`sidebar__shortcut ${path.startsWith('/icones') ? 'active' : ''}`}>
-            <span>✨</span>
-            <span>Catalogue d'icônes</span>
+            <span class="shortcut-icon">✨</span>
+            <span>555 Icônes Officielles</span>
             <span class="badge-mini">555</span>
           </a>
         </div>
 
         <div class="sidebar__divider"></div>
 
+        <div class="sidebar__section-title">COMPOSANTS UI ({components.length})</div>
         {categories.map((cat) => (
           <div class="sidebar__group">
             <h2 class="sidebar__title">{cat}</h2>
@@ -90,115 +97,189 @@ const categories = [...new Set(components.map((c) => c.category))];
 
 <style is:global>
   *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg-base: #0b0d11;
+    --bg-surface: #12151b;
+    --bg-surface-elevated: #181c24;
+    --border-subtle: #1f242e;
+    --border-strong: #2d3342;
+    --text-primary: #f0f3f6;
+    --text-secondary: #9aa1b0;
+    --text-muted: #6b7280;
+    --accent-emerald: #00824c;
+    --accent-neon: #10b981;
+    --accent-purple-gradient: linear-gradient(135deg, #2b1138 0%, #150d1e 100%);
+  }
+
   body {
     margin: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
     line-height: 1.55;
-    color: #202223;
-    background: #ffffff;
+    color: var(--text-primary);
+    background: var(--bg-base);
     -webkit-font-smoothing: antialiased;
   }
-  a { color: #008060; }
+  a { color: var(--accent-neon); }
 
   .topbar {
     position: sticky; top: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 24px; height: 56px;
-    background: #ffffff;
-    border-bottom: 1px solid #e1e3e5;
+    background: #0b0d11f0;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
   }
   .topbar__left {
-    display: flex; align-items: center; gap: 16px;
+    display: flex; align-items: center; gap: 20px;
   }
   .brand {
     display: inline-flex; align-items: center; gap: 8px;
-    font-weight: 700; font-size: 15px; color: #202223; text-decoration: none;
+    font-weight: 700; font-size: 15px; color: #ffffff; text-decoration: none;
   }
   .brand__mark {
     width: 24px; height: 24px; border-radius: 6px;
-    background: #008060; color: #ffffff;
+    background: linear-gradient(135deg, #10b981 0%, #00824c 100%);
+    color: #ffffff;
     display: flex; align-items: center; justify-content: center;
     font-size: 13px; font-weight: 800;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
   }
   .brand__tag {
     font-size: 10px; font-weight: 700; text-transform: uppercase;
-    background: #f1f2f4; color: #6d7175;
+    background: #1f242e; color: #9aa1b0;
     padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em;
   }
-  .topbar__nav { display: flex; align-items: center; gap: 18px; font-size: 13px; }
-  .topbar__nav a {
-    color: #6d7175; text-decoration: none; font-weight: 500;
-    display: inline-flex; align-items: center; gap: 6px;
+
+  .topbar__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #14171e;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 4px 10px;
+    width: 280px;
+    transition: all 0.15s ease;
   }
-  .topbar__nav a:hover, .topbar__nav a.active { color: #202223; font-weight: 600; }
-  .nav-count {
-    background: #e8f5e9; color: #008060;
-    font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 9999px;
+  .topbar__search:hover {
+    border-color: var(--border-strong);
+    background: #171b22;
+  }
+  .topbar__search .search-icon {
+    font-size: 12px;
+    opacity: 0.6;
+  }
+  .topbar__search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #9aa1b0;
+    font-size: 12px;
+    width: 100%;
+    cursor: pointer;
+  }
+  .search-kbd {
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6b7280;
+    background: #1f242e;
+    padding: 2px 5px;
+    border-radius: 4px;
+    border: 1px solid #2d3342;
+  }
+  @media (max-width: 900px) {
+    .topbar__search { display: none; }
   }
 
-  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 56px); }
+  .topbar__nav { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+  .topbar__nav a {
+    color: #9aa1b0; text-decoration: none; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.15s ease;
+  }
+  .topbar__nav a:hover, .topbar__nav a.active { color: #ffffff; font-weight: 600; }
+  .nav-count {
+    background: #00824c30; color: #10b981;
+    border: 1px solid #10b98140;
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 9999px;
+  }
+
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: calc(100vh - 56px); }
   @media (max-width: 840px) { .shell { grid-template-columns: 1fr; } }
 
   .sidebar {
-    border-right: 1px solid #e1e3e5;
-    padding: 20px 12px;
-    background: #fbfbfb;
+    border-right: 1px solid var(--border-subtle);
+    padding: 24px 14px;
+    background: #0e1015;
     position: sticky;
     top: 56px;
     height: calc(100vh - 56px);
     overflow-y: auto;
   }
   @media (max-width: 840px) {
-    .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid #e1e3e5; }
+    .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  }
+
+  .sidebar__section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #555d6e;
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin-bottom: 8px;
   }
 
   .sidebar__shortcuts {
-    display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;
+    display: flex; flex-direction: column; gap: 3px; margin-bottom: 16px;
   }
   .sidebar__shortcut {
     display: flex; align-items: center; gap: 8px;
-    padding: 8px 10px; border-radius: 6px;
-    font-size: 13px; font-weight: 600; color: #202223; text-decoration: none;
-    transition: background 0.1s ease;
+    padding: 7px 10px; border-radius: 6px;
+    font-size: 13px; font-weight: 500; color: #c0c6d4; text-decoration: none;
+    transition: all 0.12s ease;
   }
-  .sidebar__shortcut:hover { background: #f1f2f4; }
+  .sidebar__shortcut:hover { background: #161a22; color: #ffffff; }
   .sidebar__shortcut.active {
-    background: #e8f5e9; color: #008060;
+    background: #142a22; color: #34d399; font-weight: 600;
+    border: 1px solid #10b98130;
   }
   .badge-mini {
     margin-left: auto;
-    background: #ffffff; border: 1px solid #c9cccf;
+    background: #181d26; border: 1px solid #282f3d;
     font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 9999px;
-    color: #6d7175;
+    color: #8b94a5;
   }
   .sidebar__shortcut.active .badge-mini {
-    background: #008060; color: #ffffff; border-color: #008060;
+    background: #10b981; color: #052417; border-color: #10b981;
   }
 
   .sidebar__divider {
-    height: 1px; background: #e1e3e5; margin: 12px 10px 16px;
+    height: 1px; background: var(--border-subtle); margin: 16px 8px 16px;
   }
 
-  .sidebar__group + .sidebar__group { margin-top: 18px; }
+  .sidebar__group + .sidebar__group { margin-top: 14px; }
   .sidebar__title {
-    margin: 0 0 6px; padding: 0 10px;
-    font-size: 11px; font-weight: 700; letter-spacing: .05em;
-    text-transform: uppercase; color: #8c9196;
+    margin: 0 0 4px; padding: 0 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: .03em;
+    text-transform: uppercase; color: #626b7c;
   }
   .sidebar ul { list-style: none; margin: 0; padding: 0; }
   .sidebar a {
-    display: block; padding: 6px 10px; border-radius: 6px;
-    font-size: 13px; color: #4a4d50; text-decoration: none;
+    display: block; padding: 5px 8px; border-radius: 6px;
+    font-size: 13px; color: #949db0; text-decoration: none;
     transition: all 0.1s ease;
   }
-  .sidebar a:hover { background: #f1f2f4; color: #202223; }
+  .sidebar a:hover { background: #161a22; color: #f0f3f6; }
   .sidebar a[aria-current='page'] {
-    background: #e8f5e9;
-    color: #008060;
+    background: #15241f;
+    color: #34d399;
     font-weight: 600;
+    border-left: 2px solid #10b981;
   }
 
-  .content { padding: 40px 48px 96px; max-width: 980px; }
+  .content { padding: 40px 48px 96px; max-width: 1120px; }
   @media (max-width: 840px) { .content { padding: 24px 20px 64px; } }
 </style>

@@ -48,9 +48,11 @@ export default function IconGalleryDemo() {
             flex: '1 1 260px',
             padding: '9px 14px',
             fontSize: 14,
-            border: '1px solid #d2d5d8',
+            border: '1px solid #232936',
             borderRadius: 6,
             outline: 'none',
+            background: '#181d26',
+            color: '#f0f3f6',
           }}
         />
         {(
@@ -69,9 +71,9 @@ export default function IconGalleryDemo() {
               fontSize: 13,
               cursor: 'pointer',
               borderRadius: 6,
-              border: '1px solid #d2d5d8',
-              background: filtre === v ? '#e8f5e9' : '#ffffff',
-              color: filtre === v ? '#008060' : '#202223',
+              border: `1px solid ${filtre === v ? '#10b981' : '#232936'}`,
+              background: filtre === v ? '#142a22' : '#181d26',
+              color: filtre === v ? '#34d399' : '#9aa1b0',
               fontWeight: filtre === v ? 600 : 400,
             }}
           >
@@ -100,10 +102,11 @@ export default function IconGalleryDemo() {
               gap: 10,
               padding: '16px 8px',
               cursor: 'pointer',
-              background: copie === nom ? '#e8f5e9' : '#ffffff',
-              border: `1px solid ${copie === nom ? '#008060' : '#e1e3e5'}`,
+              background: copie === nom ? '#142a22' : '#181d26',
+              border: `1px solid ${copie === nom ? '#10b981' : '#232936'}`,
               borderRadius: 8,
               transition: 'all 0.15s ease',
+              color: copie === nom ? '#34d399' : '#e5e9f0',
             }}
           >
             <Icon name={nom} size={20} />
@@ -112,7 +115,7 @@ export default function IconGalleryDemo() {
                 fontSize: 11,
                 lineHeight: 1.3,
                 wordBreak: 'break-all',
-                color: copie === nom ? '#008060' : '#6d7175',
+                color: copie === nom ? '#34d399' : '#8b94a5',
                 fontWeight: copie === nom ? 600 : 400,
               }}
             >
