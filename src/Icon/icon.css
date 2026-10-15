@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Sirius Design System - Icon Styles (Shopify 2026 Redesign)
+   ========================================================================== */
+
+.sirius-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: inherit;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+/* Nouveau Redesign Shopify 2026 : trait vectoriel ultra-net 1.25px */
+.sirius-icon--shopify-redesign {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.25;
+}
+
+/* Éléments pleins (comme le point intérieur de product) : pas de stroke pour éviter la pixellisation */
+.sirius-icon--shopify-redesign [fill="currentColor"],
+.sirius-icon--shopify-redesign circle,
+.sirius-icon--shopify-redesign [fill]:not([fill="none"]) {
+  stroke: none !important;
+}
+
+.sirius-icon:not(.sirius-icon--shopify-redesign) {
+  fill: currentColor;
+}
+

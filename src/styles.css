@@ -3,6 +3,7 @@
    ========================================================================== */
 
 @import './tokens.css';
+@import './Icon/icon.css';
 @import './Button/button.css';
 @import './ButtonGroup/button-group.css';
 @import './ClickableChip/clickable-chip.css';

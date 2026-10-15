@@ -2,6 +2,7 @@ import React from 'react';
 import * as PolarisIcons from '@shopify/polaris-icons';
 import { SIRIUS_ICONS, ICON_ALIASES } from './sirius-icons';
 import { SHOPIFY_REDESIGN_ICONS, type ShopifyIconEntry } from './shopify-icons';
+import './icon.css';
 
 type PolarisComponent = React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 
@@ -31,28 +32,31 @@ const ICON_NAME_MAP: Record<string, string> = {
 };
 
 /**
- * Résout une icône directement issue du nouveau redesign officiel Shopify Admin (Polaris 2.0 CDN).
+ * Résout une icône directement issue du nouveau redesign officiel Shopify Admin (contours uniquement).
  */
 export function resolveShopifyRedesignIcon(name: string): ShopifyIconEntry | undefined {
   if (!name) return undefined;
 
+  // On ignore explicitement les requêtes 'filled' pour n'utiliser que les contours
+  const cleanName = name.replace(/-filled$/, '');
+
   // 1. Mapping explicite SKS
-  const explicit = ICON_NAME_MAP[name] || ICON_NAME_MAP[name.toLowerCase()];
+  const explicit = ICON_NAME_MAP[cleanName] || ICON_NAME_MAP[cleanName.toLowerCase()];
   if (explicit && SHOPIFY_REDESIGN_ICONS[explicit]) {
     return SHOPIFY_REDESIGN_ICONS[explicit];
   }
 
   // 2. Recherche directe
-  if (SHOPIFY_REDESIGN_ICONS[name]) return SHOPIFY_REDESIGN_ICONS[name];
-  const lower = name.toLowerCase();
+  if (SHOPIFY_REDESIGN_ICONS[cleanName]) return SHOPIFY_REDESIGN_ICONS[cleanName];
+  const lower = cleanName.toLowerCase();
   if (SHOPIFY_REDESIGN_ICONS[lower]) return SHOPIFY_REDESIGN_ICONS[lower];
 
   // 3. Via ICON_ALIASES
-  const alias = ICON_ALIASES[name] || ICON_ALIASES[lower];
+  const alias = ICON_ALIASES[cleanName] || ICON_ALIASES[lower];
   if (alias && SHOPIFY_REDESIGN_ICONS[alias]) return SHOPIFY_REDESIGN_ICONS[alias];
 
   // 4. Kebab-case depuis PascalCase (ex: AlertCircleIcon -> alert-circle)
-  const baseName = name.replace(/Icon$/, '');
+  const baseName = cleanName.replace(/Icon$/, '');
   const kebab = baseName.replace(/[A-Z]/g, (letter, idx) => (idx > 0 ? '-' : '') + letter.toLowerCase());
   if (SHOPIFY_REDESIGN_ICONS[kebab]) return SHOPIFY_REDESIGN_ICONS[kebab];
 
@@ -60,12 +64,13 @@ export function resolveShopifyRedesignIcon(name: string): ShopifyIconEntry | und
 }
 
 /**
- * Index dynamique de l'ensemble des icônes Polaris du package npm (fallback).
+ * Index dynamique de l'ensemble des icônes Polaris du package npm (fallback contours).
  */
 const POLARIS_INDEX: Record<string, PolarisComponent> = {};
 
 for (const [key, comp] of Object.entries(PolarisIcons)) {
   if (typeof comp === 'function' || (typeof comp === 'object' && comp !== null)) {
+    if (key.includes('Filled')) continue; // Exclusion des variantes pleines
     const fn = comp as PolarisComponent;
     POLARIS_INDEX[key] = fn;
     POLARIS_INDEX[key.toLowerCase()] = fn;
@@ -81,9 +86,10 @@ for (const [key, comp] of Object.entries(PolarisIcons)) {
 
 export function resolvePolarisIcon(name: string): PolarisComponent | undefined {
   if (!name) return undefined;
-  if (POLARIS_INDEX[name]) return POLARIS_INDEX[name];
-  if (POLARIS_INDEX[name.toLowerCase()]) return POLARIS_INDEX[name.toLowerCase()];
-  const alias = ICON_ALIASES[name];
+  const clean = name.replace(/-filled$/, '');
+  if (POLARIS_INDEX[clean]) return POLARIS_INDEX[clean];
+  if (POLARIS_INDEX[clean.toLowerCase()]) return POLARIS_INDEX[clean.toLowerCase()];
+  const alias = ICON_ALIASES[clean];
   if (alias && POLARIS_INDEX[alias]) return POLARIS_INDEX[alias];
   return undefined;
 }
@@ -99,13 +105,13 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 }
 
 /**
- * Composant Icon officiel Sirius UI intégrant les 651 icônes du nouveau dashboard marchand Shopify 2026.
- * - Priorité 1 : Vraies icônes du nouveau redesign Shopify Admin (0 0 16 16, trait moderne fin).
- * - Priorité 2 : Bibliothèque Polaris complète.
- * - Priorité 3 : Glyphes vectoriels historiques Sirius.
+ * Composant Icon officiel Sirius UI (Contours uniquement).
+ * - Résolution sur le nouveau Redesign officiel Shopify Admin (0 0 16 16, trait net vectoriel).
+ * - Rendu vectoriel haute précision sans flou de sous-pixels (shape-rendering: geometricPrecision).
+ * - Exclusion automatique des versions filled au profit des contours modernes.
  */
 export function Icon({ name, size = 20, className, style, ...props }: IconProps) {
-  // 1. Recherche dans les nouvelles icônes du redesign Shopify
+  // 1. Recherche dans les nouvelles icônes contours du redesign Shopify
   const shopifyIcon = resolveShopifyRedesignIcon(name);
   if (shopifyIcon) {
     const isRedesign = shopifyIcon.isNewRedesign;
@@ -116,23 +122,7 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
         viewBox={shopifyIcon.viewBox}
         xmlns="http://www.w3.org/2000/svg"
         className={`sirius-icon ${isRedesign ? 'sirius-icon--shopify-redesign' : ''} ${className || ''}`.trim()}
-        style={{
-          display: 'inline-block',
-          verticalAlign: 'middle',
-          color: 'inherit',
-          ...(isRedesign
-            ? {
-                fill: 'none',
-                stroke: 'currentColor',
-                strokeLinecap: 'round',
-                strokeLinejoin: 'round',
-                strokeWidth: 1.5,
-              }
-            : {
-                fill: 'currentColor',
-              }),
-          ...style,
-        }}
+        style={style}
         aria-hidden="true"
         focusable="false"
         dangerouslySetInnerHTML={{ __html: shopifyIcon.inner }}
@@ -141,14 +131,14 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
     );
   }
 
-  // 2. Fallback Polaris React Components
+  // 2. Fallback Polaris React Components (contours uniquement)
   const PolarisComp = resolvePolarisIcon(name);
   if (PolarisComp) {
     return (
       <PolarisComp
         width={size}
         height={size}
-        className={className}
+        className={`sirius-icon ${className || ''}`.trim()}
         style={{ fill: 'currentColor', ...style }}
         aria-hidden="true"
         focusable="false"
@@ -157,8 +147,9 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
     );
   }
 
-  // 3. Fallback glyphes vectoriels historiques
-  const glyph = SIRIUS_ICONS[name] || SIRIUS_ICONS[ICON_ALIASES[name]];
+  // 3. Fallback glyphes vectoriels historiques (nettoyé des -filled)
+  const cleanGlyphName = name.replace(/-filled$/, '');
+  const glyph = SIRIUS_ICONS[cleanGlyphName] || SIRIUS_ICONS[ICON_ALIASES[cleanGlyphName]];
   if (!glyph) return null;
 
   return (
@@ -168,7 +159,7 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`sirius-icon ${className || ''}`.trim()}
       style={style}
       aria-hidden="true"
       focusable="false"

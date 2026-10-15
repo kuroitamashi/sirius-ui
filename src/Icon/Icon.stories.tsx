@@ -9,18 +9,26 @@ const meta = {
   component: Icon,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
-  args: { name: 'home', size: 22 },
+  args: { name: 'home', size: 20 },
 } satisfies Meta<typeof Icon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const SHOPIFY_ALL = Object.keys(SHOPIFY_REDESIGN_ICONS).sort();
-const SHOPIFY_NEW = SHOPIFY_ALL.filter((n) => SHOPIFY_REDESIGN_ICONS[n].isNewRedesign);
-const PLEINS = SHOPIFY_ALL.filter((n) => n.endsWith('-filled'));
-const ALIAS = Object.keys(ICON_ALIASES).sort();
+// Filtrage strict : uniquement les icônes en contours (zéro version filled)
+const SHOPIFY_OUTLINES = Object.keys(SHOPIFY_REDESIGN_ICONS)
+  .filter((n) => !n.includes('filled'))
+  .sort();
 
-type Filtre = 'nouvelles' | 'toutes' | 'pleins' | 'contours' | 'alias';
+const SHOPIFY_NEW_OUTLINES = SHOPIFY_OUTLINES.filter(
+  (n) => SHOPIFY_REDESIGN_ICONS[n]?.isNewRedesign
+);
+
+const ALIAS_OUTLINES = Object.keys(ICON_ALIASES)
+  .filter((n) => !n.includes('filled'))
+  .sort();
+
+type Filtre = 'nouvelles' | 'toutes' | 'alias';
 
 function Galerie() {
   const [q, setQ] = useState('');
@@ -29,12 +37,10 @@ function Galerie() {
 
   const liste = useMemo(() => {
     const base =
-      filtre === 'nouvelles' ? SHOPIFY_NEW
-      : filtre === 'toutes' ? SHOPIFY_ALL
-      : filtre === 'pleins' ? PLEINS
-      : filtre === 'contours' ? SHOPIFY_ALL.filter((n) => !n.endsWith('-filled'))
-      : filtre === 'alias' ? ALIAS
-      : SHOPIFY_NEW;
+      filtre === 'nouvelles' ? SHOPIFY_NEW_OUTLINES
+      : filtre === 'toutes' ? SHOPIFY_OUTLINES
+      : filtre === 'alias' ? ALIAS_OUTLINES
+      : SHOPIFY_NEW_OUTLINES;
     const t = q.trim().toLowerCase();
     return t ? base.filter((n) => n.includes(t)) : base;
   }, [q, filtre]);
@@ -85,14 +91,13 @@ function Galerie() {
             borderRadius: 'var(--sirius-radius-sm, 6px)',
           }}
         />
-        {onglet('nouvelles', `✨ Nouveau Redesign 2026 (${SHOPIFY_NEW.length})`)}
-        {onglet('toutes', `Toutes Shopify (${SHOPIFY_ALL.length})`)}
-        {onglet('alias', `Alias SKS (${ALIAS.length})`)}
-        {onglet('pleins', `Pleines (${PLEINS.length})`)}
+        {onglet('nouvelles', `✨ Redesign 2026 (${SHOPIFY_NEW_OUTLINES.length})`)}
+        {onglet('toutes', `Toutes les contours (${SHOPIFY_OUTLINES.length})`)}
+        {onglet('alias', `Alias SKS (${ALIAS_OUTLINES.length})`)}
       </div>
 
       <p style={{ margin: '0 0 16px', fontSize: 13, color: 'var(--sirius-text-subdued, #6d7175)' }}>
-        {liste.length} résultat{liste.length > 1 ? 's' : ''}. Cliquez sur une icône pour copier son code d'utilisation.
+        {liste.length} icônes en contours purs. Rendu vectoriel net calé sur la grille (sans flou de sous-pixel).
       </p>
 
       <div
@@ -122,7 +127,7 @@ function Galerie() {
               transition: 'all 0.15s ease',
             }}
           >
-            <Icon name={nom} size={22} />
+            <Icon name={nom} size={20} />
             <span
               style={{
                 fontSize: 11,
@@ -142,52 +147,51 @@ function Galerie() {
 }
 
 /**
- * Galerie complète des 651 icônes du dashboard marchand Shopify 2026,
- * avec filtre prioritaire sur les 208 nouvelles icônes du Redesign.
+ * Galerie complète des 555 icônes du dashboard marchand Shopify 2026 en contours stricts (zéro version pleine).
  */
 export const Galerie_: Story = {
-  name: 'Galerie Redesign 2026',
+  name: 'Galerie Contours 2026',
   render: () => <Galerie />,
 };
 
 /**
- * Aperçu des icônes clés du nouveau menu latéral marchand (2026).
+ * Navigation du nouveau dashboard marchand en mode sombre (sidebar repliable).
  */
-export const NouveauMenuLateralShopify: Story = {
-  name: 'Menu Latéral Shopify 2026',
+export const MenuLateralShopify: Story = {
+  name: 'Navigation Marchand',
   render: () => (
     <div
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 8,
-        maxWidth: 260,
-        padding: 16,
+        gap: 6,
+        maxWidth: 240,
+        padding: 12,
         background: '#1a1a1a',
-        borderRadius: 10,
+        borderRadius: 8,
         color: '#ffffff',
       }}
     >
-      <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#8c8c8c', letterSpacing: '0.05em', marginBottom: 4 }}>
-        Navigation Marchand Redesign
+      <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#8c8c8c', letterSpacing: '0.05em', padding: '4px 8px' }}>
+        Menu Marchand
       </div>
       {[
-        ['home', 'Accueil (Home)'],
-        ['order', 'Commandes (Orders)'],
-        ['product', 'Produits (Products)'],
-        ['person', 'Clients (Customers)'],
-        ['discount', 'Promotions (Discounts)'],
-        ['chart-vertical', 'Statistiques (Analytics)'],
-        ['theme-template', 'Boutique en ligne (Store)'],
-        ['settings', 'Paramètres (Settings)'],
+        ['home', 'Accueil'],
+        ['order', 'Commandes'],
+        ['product', 'Produits'],
+        ['person', 'Clients'],
+        ['discount', 'Promotions'],
+        ['chart-vertical', 'Analyses'],
+        ['theme-template', 'Boutique'],
+        ['settings', 'Paramètres'],
       ].map(([icon, label]) => (
         <div
           key={icon}
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 12,
-            padding: '8px 12px',
+            gap: 10,
+            padding: '8px 10px',
             borderRadius: 6,
             background: icon === 'home' ? 'rgba(255,255,255,0.1)' : 'transparent',
             cursor: 'pointer',
@@ -202,8 +206,8 @@ export const NouveauMenuLateralShopify: Story = {
   ),
 };
 
-/** L'icône hérite de la couleur du texte (currentColor) : aucune couleur codée en dur. */
-export const Couleur: Story = {
+/** L'icône hérite de currentColor sans aucune couleur codée en dur. */
+export const Couleurs: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap' }}>
       {[
@@ -222,12 +226,13 @@ export const Couleur: Story = {
   ),
 };
 
-/** Tailles responsives et harmonisées. */
-export const Tailles: Story = {
+/** Tailles calées sur la grille des pixels (16px, 20px, 24px, 32px) sans pixellisation. */
+export const TaillesNetetes: Story = {
+  name: 'Tailles & Netteté',
   render: () => (
-    <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
-      {[14, 16, 20, 24, 32].map((s) => (
-        <span key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, fontSize: 11, color: '#6d7175' }}>
+    <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
+      {[16, 20, 24, 32].map((s) => (
+        <span key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, fontSize: 11, color: '#6d7175' }}>
           <Icon name="product" size={s} />
           {s}px
         </span>
