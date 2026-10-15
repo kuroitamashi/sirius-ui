@@ -60,11 +60,6 @@
   display: grid;
   place-items: center;
   color: var(--sirius-text-subdued);
-  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
-}
-
-.sirius-accordion-item--open .sirius-accordion-item__chevron {
-  transform: rotate(180deg);
 }
 
 .sirius-accordion-item__content {

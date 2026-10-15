@@ -12,8 +12,8 @@ export default function MenuDemo() {
 
       <SiriusMenu
         trigger={
-          <SiriusButton icon="more-horizontal">
-            Actions sur la commande ▾
+          <SiriusButton icon="more-horizontal" disclosure>
+            Actions sur la commande
           </SiriusButton>
         }
         items={[
