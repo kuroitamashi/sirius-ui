@@ -2,7 +2,9 @@
 import '@sirius/styles.css';
 import { components } from '../data/components';
 
-interface Props { title: string; }
+interface Props {
+  title: string;
+}
 const { title } = Astro.props;
 const path = Astro.url.pathname;
 const categories = [...new Set(components.map((c) => c.category))];
@@ -12,45 +14,74 @@ const categories = [...new Set(components.map((c) => c.category))];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Sirius UI</title>
+    <title>{title} — Sirius UI (Polaris 2.0 Standard)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/">
-        <span class="brand__mark"></span>
-        Sirius&nbsp;UI
-      </a>
+      <div class="topbar__left">
+        <a class="brand" href="/">
+          <span class="brand__mark">S</span>
+          <span class="brand__text">Sirius&nbsp;UI</span>
+          <span class="brand__tag">Polaris 2.0</span>
+        </a>
+      </div>
+
       <nav class="topbar__nav">
-        <a href="/storybook/" target="_blank" rel="noopener">Storybook</a>
+        <a href="/" class={path === '/' ? 'active' : ''}>Accueil</a>
+        <a href="/composants/button/" class={path.startsWith('/composants/') ? 'active' : ''}>Composants</a>
+        <a href="/icones/" class={path.startsWith('/icones') ? 'active' : ''}>
+          Icônes <span class="nav-count">555</span>
+        </a>
         <a href="https://github.com/kuroitamashi/sirius-ui" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
 
     <div class="shell">
       <aside class="sidebar">
+        <div class="sidebar__shortcuts">
+          <a href="/" class={`sidebar__shortcut ${path === '/' ? 'active' : ''}`}>
+            <span>🏠</span>
+            <span>Vue d'ensemble</span>
+          </a>
+          <a href="/icones/" class={`sidebar__shortcut ${path.startsWith('/icones') ? 'active' : ''}`}>
+            <span>✨</span>
+            <span>Catalogue d'icônes</span>
+            <span class="badge-mini">555</span>
+          </a>
+        </div>
+
+        <div class="sidebar__divider"></div>
+
         {categories.map((cat) => (
           <div class="sidebar__group">
             <h2 class="sidebar__title">{cat}</h2>
             <ul>
-              {components.filter((c) => c.category === cat).map((c) => (
-                <li>
-                  <a
-                    href={`/composants/${c.slug}/`}
-                    aria-current={path.startsWith(`/composants/${c.slug}`) ? 'page' : undefined}
-                  >{c.name}</a>
-                </li>
-              ))}
+              {components
+                .filter((c) => c.category === cat)
+                .map((c) => (
+                  <li>
+                    <a
+                      href={`/composants/${c.slug}/`}
+                      aria-current={path.startsWith(`/composants/${c.slug}`) ? 'page' : undefined}
+                    >
+                      {c.name}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
         ))}
       </aside>
 
-      <main class="content"><slot /></main>
+      <main class="content">
+        <slot />
+      </main>
     </div>
   </body>
 </html>
@@ -59,60 +90,113 @@ const categories = [...new Set(components.map((c) => c.category))];
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
     line-height: 1.55;
-    color: var(--sirius-text);
-    background: var(--sirius-surface);
+    color: #202223;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--sirius-primary); }
+  a { color: #008060; }
 
   .topbar {
-    position: sticky; top: 0; z-index: 10;
+    position: sticky; top: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; padding: 0 24px; height: 56px;
-    background: var(--sirius-surface);
-    border-bottom: 1px solid var(--sirius-border);
+    padding: 0 24px; height: 56px;
+    background: #ffffff;
+    border-bottom: 1px solid #e1e3e5;
+  }
+  .topbar__left {
+    display: flex; align-items: center; gap: 16px;
   }
   .brand {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-weight: 600; font-size: 15px; color: var(--sirius-text); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 15px; color: #202223; text-decoration: none;
   }
   .brand__mark {
-    width: 18px; height: 18px; border-radius: var(--sirius-radius-sm);
-    background: var(--sirius-primary);
+    width: 24px; height: 24px; border-radius: 6px;
+    background: #008060; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
   }
-  .topbar__nav { display: flex; gap: 20px; font-size: 13px; }
-  .topbar__nav a { color: var(--sirius-text-subdued); text-decoration: none; }
-  .topbar__nav a:hover { color: var(--sirius-text); }
+  .brand__tag {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    background: #f1f2f4; color: #6d7175;
+    padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em;
+  }
+  .topbar__nav { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+  .topbar__nav a {
+    color: #6d7175; text-decoration: none; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .topbar__nav a:hover, .topbar__nav a.active { color: #202223; font-weight: 600; }
+  .nav-count {
+    background: #e8f5e9; color: #008060;
+    font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 9999px;
+  }
 
-  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
-  @media (max-width: 800px) { .shell { grid-template-columns: 1fr; } }
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 56px); }
+  @media (max-width: 840px) { .shell { grid-template-columns: 1fr; } }
 
   .sidebar {
-    border-right: 1px solid var(--sirius-border);
-    padding: 24px 12px; min-height: calc(100vh - 56px);
-    background: var(--sirius-bg-app);
+    border-right: 1px solid #e1e3e5;
+    padding: 20px 12px;
+    background: #fbfbfb;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
   }
-  @media (max-width: 800px) { .sidebar { min-height: 0; border-right: 0; border-bottom: 1px solid var(--sirius-border); } }
-  .sidebar__group + .sidebar__group { margin-top: 20px; }
+  @media (max-width: 840px) {
+    .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid #e1e3e5; }
+  }
+
+  .sidebar__shortcuts {
+    display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;
+  }
+  .sidebar__shortcut {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 6px;
+    font-size: 13px; font-weight: 600; color: #202223; text-decoration: none;
+    transition: background 0.1s ease;
+  }
+  .sidebar__shortcut:hover { background: #f1f2f4; }
+  .sidebar__shortcut.active {
+    background: #e8f5e9; color: #008060;
+  }
+  .badge-mini {
+    margin-left: auto;
+    background: #ffffff; border: 1px solid #c9cccf;
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 9999px;
+    color: #6d7175;
+  }
+  .sidebar__shortcut.active .badge-mini {
+    background: #008060; color: #ffffff; border-color: #008060;
+  }
+
+  .sidebar__divider {
+    height: 1px; background: #e1e3e5; margin: 12px 10px 16px;
+  }
+
+  .sidebar__group + .sidebar__group { margin-top: 18px; }
   .sidebar__title {
     margin: 0 0 6px; padding: 0 10px;
-    font-size: 11px; font-weight: 600; letter-spacing: .04em;
-    text-transform: uppercase; color: var(--sirius-text-faint);
+    font-size: 11px; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: #8c9196;
   }
   .sidebar ul { list-style: none; margin: 0; padding: 0; }
   .sidebar a {
-    display: block; padding: 6px 10px; border-radius: var(--sirius-radius-sm);
-    font-size: 13px; color: var(--sirius-text); text-decoration: none;
+    display: block; padding: 6px 10px; border-radius: 6px;
+    font-size: 13px; color: #4a4d50; text-decoration: none;
+    transition: all 0.1s ease;
   }
-  .sidebar a:hover { background: var(--sirius-surface-hover); }
+  .sidebar a:hover { background: #f1f2f4; color: #202223; }
   .sidebar a[aria-current='page'] {
-    background: var(--sirius-primary-surface);
-    color: var(--sirius-primary);
-    font-weight: 500;
+    background: #e8f5e9;
+    color: #008060;
+    font-weight: 600;
   }
 
-  .content { padding: 40px 32px 96px; max-width: 860px; }
-  @media (max-width: 800px) { .content { padding: 28px 20px 64px; } }
+  .content { padding: 40px 48px 96px; max-width: 980px; }
+  @media (max-width: 840px) { .content { padding: 24px 20px 64px; } }
 </style>

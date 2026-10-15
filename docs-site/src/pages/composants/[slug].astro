@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { components } from '../../data/components';
-
 import Demo from '../../demos';
 
 export function getStaticPaths() {
@@ -11,65 +10,214 @@ export function getStaticPaths() {
 const { doc } = Astro.props;
 ---
 
-<Layout title={doc.name}>
-  <p class="eyebrow">{doc.category}</p>
-  <h1>{doc.name}</h1>
-  <p class="lede">{doc.summary}</p>
-
-  <div class="preview">
-    <Demo client:load slug={doc.slug} />
+<Layout title={`${doc.name} — Composant`}>
+  <div class="breadcrumb">
+    <a href="/">Accueil</a>
+    <span class="sep">/</span>
+    <a href="/composants/button/">Composants</a>
+    <span class="sep">/</span>
+    <span class="current">{doc.name}</span>
   </div>
 
-  <a class="sb-link" href={`/storybook/?path=/story/${doc.storybook}`} target="_blank" rel="noopener">
-    Voir toutes les variantes et les proprietes dans le Storybook
-  </a>
+  <div class="header">
+    <div class="category-tag">{doc.category}</div>
+    <h1>{doc.name}</h1>
+    <p class="lede">{doc.summary}</p>
+  </div>
+
+  <div class="preview-card">
+    <div class="preview-card__header">
+      <span class="preview-card__title">Aperçu interactif</span>
+      <span class="preview-card__badge">Live React Island</span>
+    </div>
+    <div class="preview-card__body">
+      <Demo client:load slug={doc.slug} />
+    </div>
+  </div>
 
   <div class="guidance">
-    <section class="do">
-      <h2>Quand s'en servir</h2>
-      <ul>{doc.when.map((t) => <li>{t}</li>)}</ul>
+    <section class="guide-box guide-box--do">
+      <div class="guide-box__title">
+        <span class="icon-circle icon-circle--success">✓</span>
+        <h2>Quand s'en servir</h2>
+      </div>
+      <ul>
+        {doc.when.map((t) => <li>{t}</li>)}
+      </ul>
     </section>
-    <section class="dont">
-      <h2>Quand ne pas s'en servir</h2>
-      <ul>{doc.avoid.map((t) => <li>{t}</li>)}</ul>
+
+    <section class="guide-box guide-box--dont">
+      <div class="guide-box__title">
+        <span class="icon-circle icon-circle--dont">✕</span>
+        <h2>Quand ne pas s'en servir</h2>
+      </div>
+      <ul>
+        {doc.avoid.map((t) => <li>{t}</li>)}
+      </ul>
     </section>
   </div>
 </Layout>
 
 <style>
-  .eyebrow {
-    margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .05em;
-    text-transform: uppercase; color: var(--sirius-primary);
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #6d7175;
+    margin-bottom: 20px;
   }
-  h1 { margin: 6px 0 12px; font-size: 28px; letter-spacing: -.02em; }
-  .lede { margin: 0 0 28px; font-size: 15px; color: var(--sirius-text-subdued); max-width: 62ch; }
-
-  .preview {
-    padding: 32px;
-    background: var(--sirius-bg-app);
-    border: 1px solid var(--sirius-border);
-    border-radius: var(--sirius-radius-base);
+  .breadcrumb a {
+    color: #6d7175;
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    color: #008060;
+  }
+  .breadcrumb .sep {
+    color: #c9cccf;
+  }
+  .breadcrumb .current {
+    color: #202223;
+    font-weight: 600;
   }
 
-  .sb-link {
-    display: inline-block; margin: 12px 0 0;
-    font-size: 13px; font-weight: 500;
+  .header {
+    margin-bottom: 32px;
+  }
+  .category-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    background: #f1f2f4;
+    color: #4a4d50;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: #202223;
+  }
+  .lede {
+    font-size: 15px;
+    color: #6d7175;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  .preview-card {
+    background: #ffffff;
+    border: 1px solid #e1e3e5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 40px;
+  }
+  .preview-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #fbfbfb;
+    border-bottom: 1px solid #e1e3e5;
+  }
+  .preview-card__title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6d7175;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .preview-card__badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #008060;
+    background: #e8f5e9;
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+  .preview-card__body {
+    padding: 32px 24px;
   }
 
   .guidance {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
   }
-  @media (max-width: 700px) { .guidance { grid-template-columns: 1fr; } }
-  .guidance section {
-    padding: 16px 20px;
-    border-radius: var(--sirius-radius-base);
-    border: 1px solid var(--sirius-border);
+  @media (max-width: 720px) {
+    .guidance {
+      grid-template-columns: 1fr;
+    }
   }
-  .do { background: var(--sirius-success-surface); border-color: var(--sirius-success-border); }
-  .dont { background: var(--sirius-critical-surface); border-color: var(--sirius-critical-border); }
-  .guidance h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-  .do h2 { color: var(--sirius-success); }
-  .dont h2 { color: var(--sirius-critical); }
-  .guidance ul { margin: 0; padding-left: 18px; }
-  .guidance li { font-size: 13px; margin-bottom: 6px; }
+
+  .guide-box {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid;
+  }
+  .guide-box--do {
+    background: #f6fcf8;
+    border-color: #bbf0d0;
+  }
+  .guide-box--dont {
+    background: #fff8f8;
+    border-color: #ffd2d2;
+  }
+  .guide-box__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .icon-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .icon-circle--success {
+    background: #008060;
+    color: #ffffff;
+  }
+  .icon-circle--dont {
+    background: #d82c0d;
+    color: #ffffff;
+  }
+  .guide-box h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .guide-box--do h2 {
+    color: #008060;
+  }
+  .guide-box--dont h2 {
+    color: #d82c0d;
+  }
+  .guide-box ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .guide-box li {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: #202223;
+  }
+  .guide-box li:last-child {
+    margin-bottom: 0;
+  }
 </style>

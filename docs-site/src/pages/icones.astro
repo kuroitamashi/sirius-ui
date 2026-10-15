@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IconGalleryDemo from '../demos/icon-gallery';
+---
+
+<Layout title="Icônes Shopify Polaris 2.0">
+  <div class="page-intro">
+    <div class="badge-tag">Polaris 2.0 Redesign • 2026</div>
+    <h1>Icônes Officielles Sirius UI</h1>
+    <p class="lede">
+      Collection complète des icônes vectorielles issues de l'administration moderne de Shopify.
+      Toutes les variantes remplies (« filled ») ont été exclues pour ne conserver que les contours épurés
+      avec rendu vectoriel haute précision (<code>geometricPrecision</code>).
+    </p>
+    <div class="tips-box">
+      <strong>Astuce :</strong> Cliquez sur n'importe quelle icône pour copier son snippet JSX <code>&lt;Icon name="..." /&gt;</code> dans votre presse-papiers.
+    </div>
+  </div>
+
+  <div class="gallery-container">
+    <IconGalleryDemo client:load />
+  </div>
+</Layout>
+
+<style>
+  .page-intro {
+    margin-bottom: 32px;
+  }
+  .badge-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #e8f5e9;
+    color: #008060;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: #202223;
+  }
+  .lede {
+    font-size: 15px;
+    color: #6d7175;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0 0 20px;
+  }
+  .tips-box {
+    padding: 12px 16px;
+    background: #f6f6f7;
+    border: 1px solid #e1e3e5;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #202223;
+    display: inline-block;
+  }
+  .tips-box code {
+    background: #ffffff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #d2d5d8;
+    font-size: 12px;
+    color: #008060;
+  }
+  .gallery-container {
+    background: #ffffff;
+    border: 1px solid #e1e3e5;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+</style>

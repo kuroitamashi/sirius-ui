@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/embed-storybook.mjs",
-    "preview": "astro preview"
+    "build": "astro build",
+    "preview": "astro preview",
+    "serve": "node serve.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.5",
