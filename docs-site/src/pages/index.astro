@@ -5,18 +5,18 @@ import { components } from '../data/components';
 const categories = [...new Set(components.map((c) => c.category))];
 ---
 
-<Layout title="Design System Polaris 2.0 pour Commerce Moderne">
+<Layout title="Design System pour Commerce Moderne">
   <div class="hero">
-    <div class="hero__badge">Polaris 2.0 Redesign • Sen Kheweul Store</div>
+    <div class="hero__badge">Design System • Sen Kheweul Store</div>
     <h1 class="hero__title">Sirius UI</h1>
     <p class="hero__lede">
       Le design system complet et sans compromis pour le commerce moderne.
-      Composants React & TypeScript haute fidélité, inspirés de la nouvelle administration Shopify 2026,
-      avec 555 icônes vectorielles contours et prise en charge native des spécificités sénégalaises (FCFA, Wave, Orange Money).
+      Composants React & TypeScript haute fidélité, avec 555 icônes vectorielles contours
+      et prise en charge native des spécificités sénégalaises (FCFA strict, Wave, Orange Money).
     </p>
 
     <div class="hero__cta">
-      <a class="btn btn--primary" href="/composants/button/">Explorer les composants</a>
+      <a class="btn btn--primary" href="/composants/button/">Explorer les {components.length} composants</a>
       <a class="btn btn--secondary" href="/icones/">
         <span>✨ 555 Icônes Officielles</span>
       </a>
@@ -27,7 +27,7 @@ const categories = [...new Set(components.map((c) => c.category))];
     <div class="feature-card">
       <div class="feature-card__icon">🎯</div>
       <h3>Rendu Vectoriel Ultra-Net</h3>
-      <p>555 icônes contours officielles extraites de Shopify 2026 en <code>geometricPrecision</code>. Zéro icône remplie, zéro flou sous-pixel.</p>
+      <p>555 icônes contours officielles en rendu haute précision (<code>geometricPrecision</code>). Zéro icône remplie, zéro flou sous-pixel.</p>
     </div>
     <div class="feature-card">
       <div class="feature-card__icon">🇸🇳</div>

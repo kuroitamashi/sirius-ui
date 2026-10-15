@@ -14,7 +14,7 @@ const categories = [...new Set(components.map((c) => c.category))];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Sirius UI (Polaris 2.0 Standard)</title>
+    <title>{title} — Sirius UI • Design System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,13 +28,15 @@ const categories = [...new Set(components.map((c) => c.category))];
         <a class="brand" href="/">
           <span class="brand__mark">S</span>
           <span class="brand__text">Sirius&nbsp;UI</span>
-          <span class="brand__tag">Polaris 2.0</span>
+          <span class="brand__tag">Design System</span>
         </a>
       </div>
 
       <nav class="topbar__nav">
         <a href="/" class={path === '/' ? 'active' : ''}>Accueil</a>
-        <a href="/composants/button/" class={path.startsWith('/composants/') ? 'active' : ''}>Composants</a>
+        <a href="/composants/button/" class={path.startsWith('/composants/') ? 'active' : ''}>
+          Composants <span class="nav-count">{components.length}</span>
+        </a>
         <a href="/icones/" class={path.startsWith('/icones') ? 'active' : ''}>
           Icônes <span class="nav-count">555</span>
         </a>

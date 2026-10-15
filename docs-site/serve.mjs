@@ -54,3 +54,4 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`[Sirius UI Docs] Serveur actif sur http://localhost:${PORT}/`);
 });
+
