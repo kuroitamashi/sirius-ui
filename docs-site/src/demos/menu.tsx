@@ -5,7 +5,7 @@ import { Icon } from '@sirius/Icon/Icon';
 
 export default function MenuDemo() {
   return (
-    <div style={{ padding: '24px 0' }}>
+    <div style={{ padding: '24px 0', minHeight: 220, overflow: 'visible' }}>
       <p style={{ margin: '0 0 16px', fontSize: 13, color: '#6d7175' }}>
         Menu contextuel déroulant déclenché par un bouton :
       </p>
@@ -41,3 +41,4 @@ export default function MenuDemo() {
     </div>
   );
 }
+

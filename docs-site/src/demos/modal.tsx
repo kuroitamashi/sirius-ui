@@ -44,10 +44,7 @@ export default function ModalDemo() {
       )}
 
       <div>
-        <p style={{ margin: '0 0 12px', fontSize: 13, fontWeight: 600, color: '#202223' }}>
-          Aperçu statique (mode <code>inline</code>) :
-        </p>
-        <div style={{ border: '1px solid #e1e3e5', borderRadius: 8, overflow: 'hidden' }}>
+        <div style={{ marginTop: 8 }}>
           <SiriusModal
             inline
             title="Créer un nouveau coupon de réduction"

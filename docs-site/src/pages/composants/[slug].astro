@@ -25,14 +25,8 @@ const { doc } = Astro.props;
     <p class="lede">{doc.summary}</p>
   </div>
 
-  <div class="preview-card">
-    <div class="preview-card__header">
-      <span class="preview-card__title">Aperçu interactif</span>
-      <span class="preview-card__badge">Live React Island</span>
-    </div>
-    <div class="preview-card__body">
-      <Demo client:load slug={doc.slug} />
-    </div>
+  <div class="preview-stage">
+    <Demo client:load slug={doc.slug} />
   </div>
 
   <div class="guidance">
@@ -112,39 +106,15 @@ const { doc } = Astro.props;
     margin: 0;
   }
 
-  .preview-card {
+  .preview-stage {
+    position: relative;
     background: #ffffff;
     border: 1px solid #e1e3e5;
     border-radius: 12px;
-    overflow: hidden;
+    padding: 44px 32px;
+    margin-bottom: 48px;
+    overflow: visible;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    margin-bottom: 40px;
-  }
-  .preview-card__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 20px;
-    background: #fbfbfb;
-    border-bottom: 1px solid #e1e3e5;
-  }
-  .preview-card__title {
-    font-size: 12px;
-    font-weight: 600;
-    color: #6d7175;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .preview-card__badge {
-    font-size: 11px;
-    font-weight: 600;
-    color: #008060;
-    background: #e8f5e9;
-    padding: 2px 8px;
-    border-radius: 9999px;
-  }
-  .preview-card__body {
-    padding: 32px 24px;
   }
 
   .guidance {

@@ -16,7 +16,7 @@ export default function ContextualSaveBarDemo() {
         </SiriusButton>
       </div>
 
-      <div style={{ position: 'relative', height: 100, border: '1px dashed #c9cccf', borderRadius: 8, overflow: 'hidden' }}>
+      <div style={{ position: 'relative', minHeight: 80, overflow: 'visible' }}>
         <SiriusContextualSaveBar
           visible={dirty}
           message="Modifications de la boutique non enregistrées"
@@ -36,3 +36,4 @@ export default function ContextualSaveBarDemo() {
     </div>
   );
 }
+

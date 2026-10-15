@@ -5,7 +5,7 @@ import { Icon } from '@sirius/Icon/Icon';
 
 export default function TooltipDemo() {
   return (
-    <div style={{ display: 'flex', gap: 32, alignItems: 'center', padding: '32px 16px' }}>
+    <div style={{ display: 'flex', gap: 40, alignItems: 'center', padding: '60px 16px', overflow: 'visible' }}>
       <SiriusTooltip content="Télécharger le fichier récapitulatif des commandes au format CSV" preferredPosition="above">
         <SiriusButton icon="export">Exporter les commandes</SiriusButton>
       </SiriusTooltip>

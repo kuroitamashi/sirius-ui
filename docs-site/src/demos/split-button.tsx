@@ -3,7 +3,7 @@ import { SiriusSplitButton } from '@sirius/Button/SplitButton';
 
 export default function SplitButtonDemo() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minHeight: 220, overflow: 'visible' }}>
       <div>
         <p style={{ margin: '0 0 12px', fontSize: 13, color: '#6d7175' }}>
           Action principale directe avec menu déroulant pour les options secondaires :
@@ -33,3 +33,4 @@ export default function SplitButtonDemo() {
     </div>
   );
 }
+
