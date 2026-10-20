@@ -44,7 +44,7 @@ export function SiriusAccordionItem({
           )}
         </div>
         <span className="sirius-accordion-item__chevron">
-          <Icon name="chevron" size={14} />
+          <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={16} />
         </span>
       </button>
 

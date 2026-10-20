@@ -117,7 +117,8 @@ export type {
 export * from './Form';
 export * from './DatePicker';
 
-export { Icon } from './Icon/Icon';
+export { Icon, resolvePolarisIcon, PolarisIcons } from './Icon/Icon';
+export * from '@shopify/polaris-icons';
 export type { IconProps, IconName } from './Icon/Icon';
 export { SIRIUS_ICONS, ICON_ALIASES } from './Icon/sirius-icons';
 

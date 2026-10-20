@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IconGalleryDemo from '../demos/icon-gallery';
+---
+
+<Layout title="Icônes Officielles Sirius UI">
+  <div class="page-intro">
+    <div class="badge-tag">Redesign 2026 • 555 Icônes</div>
+    <h1>Icônes Officielles Sirius UI</h1>
+    <p class="lede">
+      Collection complète des icônes vectorielles officielles de Sirius UI.
+      Toutes les variantes remplies (« filled ») ont été exclues pour ne conserver que les contours épurés
+      avec rendu vectoriel haute précision (<code>geometricPrecision</code>).
+    </p>
+    <div class="tips-box">
+      <strong>Astuce :</strong> Cliquez sur n'importe quelle icône pour copier son snippet JSX <code>&lt;Icon name="..." /&gt;</code> dans votre presse-papiers.
+    </div>
+  </div>
+
+  <div class="gallery-container">
+    <IconGalleryDemo client:load />
+  </div>
+</Layout>
+
+<style>
+  .page-intro {
+    margin-bottom: 32px;
+  }
+  .badge-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #142a22;
+    color: #34d399;
+    border: 1px solid #10b98135;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: #ffffff;
+  }
+  .lede {
+    font-size: 15px;
+    color: #9aa1b0;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0 0 20px;
+  }
+  .tips-box {
+    padding: 12px 18px;
+    background: #12151c;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #c0c6d4;
+    display: inline-block;
+  }
+  .tips-box code {
+    background: #191e28;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #2d3342;
+    font-size: 12px;
+    color: #34d399;
+  }
+  .gallery-container {
+    background: #12151c;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+</style>

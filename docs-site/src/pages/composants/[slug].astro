@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { components } from '../../data/components';
-
 import Demo from '../../demos';
 
 export function getStaticPaths() {
@@ -11,65 +10,187 @@ export function getStaticPaths() {
 const { doc } = Astro.props;
 ---
 
-<Layout title={doc.name}>
-  <p class="eyebrow">{doc.category}</p>
-  <h1>{doc.name}</h1>
-  <p class="lede">{doc.summary}</p>
+<Layout title={`${doc.name} — Composant`}>
+  <div class="breadcrumb">
+    <a href="/">Accueil</a>
+    <span class="sep">/</span>
+    <a href="/composants/button/">Composants</a>
+    <span class="sep">/</span>
+    <span class="current">{doc.name}</span>
+  </div>
 
-  <div class="preview">
+  <div class="header">
+    <div class="category-tag">{doc.category}</div>
+    <h1>{doc.name}</h1>
+    <p class="lede">{doc.summary}</p>
+  </div>
+
+  <div class="preview-stage">
     <Demo client:load slug={doc.slug} />
   </div>
 
-  <a class="sb-link" href={`/storybook/?path=/story/${doc.storybook}`} target="_blank" rel="noopener">
-    Voir toutes les variantes et les proprietes dans le Storybook
-  </a>
-
   <div class="guidance">
-    <section class="do">
-      <h2>Quand s'en servir</h2>
-      <ul>{doc.when.map((t) => <li>{t}</li>)}</ul>
+    <section class="guide-box guide-box--do">
+      <div class="guide-box__title">
+        <span class="icon-circle icon-circle--success">✓</span>
+        <h2>Quand s'en servir</h2>
+      </div>
+      <ul>
+        {doc.when.map((t) => <li>{t}</li>)}
+      </ul>
     </section>
-    <section class="dont">
-      <h2>Quand ne pas s'en servir</h2>
-      <ul>{doc.avoid.map((t) => <li>{t}</li>)}</ul>
+
+    <section class="guide-box guide-box--dont">
+      <div class="guide-box__title">
+        <span class="icon-circle icon-circle--dont">✕</span>
+        <h2>Quand ne pas s'en servir</h2>
+      </div>
+      <ul>
+        {doc.avoid.map((t) => <li>{t}</li>)}
+      </ul>
     </section>
   </div>
 </Layout>
 
 <style>
-  .eyebrow {
-    margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .05em;
-    text-transform: uppercase; color: var(--sirius-primary);
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #7b8496;
+    margin-bottom: 20px;
   }
-  h1 { margin: 6px 0 12px; font-size: 28px; letter-spacing: -.02em; }
-  .lede { margin: 0 0 28px; font-size: 15px; color: var(--sirius-text-subdued); max-width: 62ch; }
-
-  .preview {
-    padding: 32px;
-    background: var(--sirius-bg-app);
-    border: 1px solid var(--sirius-border);
-    border-radius: var(--sirius-radius-base);
+  .breadcrumb a {
+    color: #7b8496;
+    text-decoration: none;
+    transition: color 0.12s ease;
+  }
+  .breadcrumb a:hover {
+    color: #34d399;
+  }
+  .breadcrumb .sep {
+    color: #3b4252;
+  }
+  .breadcrumb .current {
+    color: #e5e9f0;
+    font-weight: 600;
   }
 
-  .sb-link {
-    display: inline-block; margin: 12px 0 0;
-    font-size: 13px; font-weight: 500;
+  .header {
+    margin-bottom: 32px;
+  }
+  .category-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    background: #19222c;
+    color: #34d399;
+    border: 1px solid #10b98130;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: #ffffff;
+  }
+  .lede {
+    font-size: 15px;
+    color: #9aa1b0;
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  .preview-stage {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #232936;
+    border-radius: 12px;
+    padding: 48px 36px;
+    margin-bottom: 48px;
+    overflow: visible;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
   }
 
   .guidance {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
   }
-  @media (max-width: 700px) { .guidance { grid-template-columns: 1fr; } }
-  .guidance section {
-    padding: 16px 20px;
-    border-radius: var(--sirius-radius-base);
-    border: 1px solid var(--sirius-border);
+  @media (max-width: 720px) {
+    .guidance {
+      grid-template-columns: 1fr;
+    }
   }
-  .do { background: var(--sirius-success-surface); border-color: var(--sirius-success-border); }
-  .dont { background: var(--sirius-critical-surface); border-color: var(--sirius-critical-border); }
-  .guidance h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-  .do h2 { color: var(--sirius-success); }
-  .dont h2 { color: var(--sirius-critical); }
-  .guidance ul { margin: 0; padding-left: 18px; }
-  .guidance li { font-size: 13px; margin-bottom: 6px; }
+
+  .guide-box {
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid;
+    background: #12151c;
+  }
+  .guide-box--do {
+    border-color: #10b98135;
+    background: linear-gradient(180deg, #10261e 0%, #11151c 100%);
+  }
+  .guide-box--dont {
+    border-color: #ef444435;
+    background: linear-gradient(180deg, #2b1318 0%, #11151c 100%);
+  }
+  .guide-box__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .icon-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .icon-circle--success {
+    background: #10b981;
+    color: #052417;
+  }
+  .icon-circle--dont {
+    background: #ef4444;
+    color: #ffffff;
+  }
+  .guide-box h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .guide-box--do h2 {
+    color: #34d399;
+  }
+  .guide-box--dont h2 {
+    color: #f87171;
+  }
+  .guide-box ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .guide-box li {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    color: #c0c6d4;
+  }
+  .guide-box li:last-child {
+    margin-bottom: 0;
+  }
 </style>

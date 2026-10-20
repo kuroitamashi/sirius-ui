@@ -1,37 +1,45 @@
-import { SiriusTable } from '@sirius/Table/Table';
+import React from 'react';
+import { SiriusDataTable } from '@sirius/DataTable/DataTable';
 import { SiriusBadge } from '@sirius/Badge/Badge';
-
-type Commande = {
-  numero: string;
-  cliente: string;
-  paiement: 'wave' | 'orange_money' | 'cash_on_delivery';
-  statut: string;
-  total: number;
-};
 
 const fcfa = (n: number) => `${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} FCFA`;
 
-const commandes: Commande[] = [
-  { numero: '#1042', cliente: 'Awa Diop', paiement: 'wave', statut: 'payee', total: 24000 },
-  { numero: '#1043', cliente: 'Modou Fall', paiement: 'orange_money', statut: 'a_traiter', total: 8500 },
-  { numero: '#1044', cliente: 'Fatou Sow', paiement: 'cash_on_delivery', statut: 'en_attente', total: 14900 },
+const headings = ['Commande', 'Cliente', 'Paiement', 'Statut', 'Total'];
+const columnContentTypes: ('text' | 'numeric')[] = ['text', 'text', 'text', 'text', 'numeric'];
+
+const rows = [
+  [
+    '#1042',
+    'Awa Diop',
+    <SiriusBadge tone="wave">Wave</SiriusBadge>,
+    <SiriusBadge tone="success">Payée</SiriusBadge>,
+    fcfa(24000),
+  ],
+  [
+    '#1043',
+    'Modou Fall',
+    <SiriusBadge tone="orange_money">Orange Money</SiriusBadge>,
+    <SiriusBadge tone="warning">À traiter</SiriusBadge>,
+    fcfa(8500),
+  ],
+  [
+    '#1044',
+    'Fatou Sow',
+    <SiriusBadge tone="cash_on_delivery">Espèces</SiriusBadge>,
+    <SiriusBadge tone="attention">En attente</SiriusBadge>,
+    fcfa(14900),
+  ],
 ];
 
 export default function TableDemo() {
   return (
-    <SiriusTable<Commande>
-      data={commandes}
-      columns={[
-        { key: 'numero', title: 'Commande' },
-        { key: 'cliente', title: 'Cliente' },
-        {
-          key: 'paiement',
-          title: 'Paiement',
-          render: (r) => <SiriusBadge tone={r.paiement} kind={r.paiement} />,
-        },
-        { key: 'statut', title: 'Statut', render: (r) => <SiriusBadge kind={r.statut} /> },
-        { key: 'total', title: 'Total', numeric: true, render: (r) => fcfa(r.total) },
-      ]}
+    <SiriusDataTable
+      title="Dernières commandes marchandes"
+      headings={headings}
+      rows={rows}
+      columnContentTypes={columnContentTypes}
+      totals={['', '', '', '3 commandes', fcfa(47400)]}
+      showTotalsInFooter={true}
     />
   );
 }
