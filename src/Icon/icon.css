@@ -22,7 +22,7 @@
 
 /* Éléments pleins (comme le point intérieur de product) : pas de stroke pour éviter la pixellisation */
 .sirius-icon--shopify-redesign [fill="currentColor"],
-.sirius-icon--shopify-redesign circle,
+.sirius-icon--shopify-redesign circle[fill="currentColor"],
 .sirius-icon--shopify-redesign [fill]:not([fill="none"]) {
   stroke: none !important;
 }
