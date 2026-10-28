@@ -70,11 +70,9 @@ async function main() {
           const vbMatch = svgText.match(/viewBox=["']([^"']+)["']/i);
           const viewBox = vbMatch ? vbMatch[1] : '0 0 16 16';
 
-          // Extraction du contenu interne du SVG (paths, circles, etc.)
-          const innerContent = svgText
-            .replace(/<\?xml[^>]*\?>/i, '')
-            .replace(/<svg[^>]*>/i, '')
-            .replace(/<\/svg>/i, '')
+          // Extraction du contenu interne du premier SVG (paths, circles, etc.) :
+          // certains fichiers enchaînent une 2e version en grille 12, à ignorer.
+          const innerContent = (svgText.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i)?.[1] ?? '')
             .replace(/fill=["']#(?:4a4a4a|000000|000|1a1a1a|5c5f62)["']/gi, 'fill="currentColor"')
             .trim();
 
