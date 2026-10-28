@@ -275,8 +275,6 @@
    il se règle plus petit que l'icône, exprès. */
 .sirius-btn__icon svg,
 .sirius-btn__suffix-icon svg { width: 20px; height: 20px; }
-.sirius-btn--slim .sirius-btn__icon svg,
-.sirius-btn--slim .sirius-btn__suffix-icon svg { width: 16px; height: 16px; }
 .sirius-btn--large .sirius-btn__icon svg,
 .sirius-btn--large .sirius-btn__suffix-icon svg { width: 24px; height: 24px; }
 /* bouton icône seule : 20 px quelle que soit la taille, décidé le 2026-10-09 */

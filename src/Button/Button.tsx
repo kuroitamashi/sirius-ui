@@ -83,8 +83,9 @@ export const SiriusButton = React.forwardRef<
 
   // 20px, la taille native des glyphes (viewBox 0 0 20 20) et celle de Polaris.
   // À 16 dans un bouton carré de 32, l'icône flottait au milieu de 8px d'air
-  // de chaque côté : le bouton se voyait, le dessin non.
-  const iconSize = size === 'slim' ? 16 : 20;
+  // de chaque côté : le bouton se voyait, le dessin non. Slim aussi : chez
+  // Shopify, l'icône d'un bouton de 28 garde son dessin de 16 px.
+  const iconSize = 20;
   const chevronSize = size === 'slim' ? 12 : 14;
 
   const renderIcon = (ic: IconName | React.ReactNode) => {
