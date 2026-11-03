@@ -129,6 +129,9 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Un élément marqué hidden reste caché : une classe qui fixe display (badge,
+   carte, grille) l'emportait sur la règle du navigateur et le laissait visible. */
+[hidden] { display: none !important; }
 
 /* --- Barre de defilement, partout ---
    Celle de l'admin Shopify, mesuree au pixel : pouce arrondi de 4px, gris
