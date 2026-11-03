@@ -484,11 +484,13 @@ html[data-sidebar-replie="true"] .sidebar-bottom .notif-pop { left: 68px; }
 .mobile-menu-trigger {
   display: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023.98px) {
   /* Bouton flottant rond en bas à gauche, comme l'admin Shopify mobile, à
      portée du pouce. Fond sombre de la sidebar, icône claire, pas de bordure
      (bouton icône : seul le fond change au survol). Ombre décalée vers la
-     droite et le bas. La marge du bas suit la barre d'accueil de l'iPhone. */
+     droite et le bas. La marge du bas suit la barre d'accueil de l'iPhone.
+     Même seuil que le tiroir : sous 768 px seulement, rien n'ouvrait le
+     menu entre 768 et 1 023 px. */
   .mobile-menu-trigger {
     display: inline-flex; align-items: center; justify-content: center;
     position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
@@ -499,6 +501,8 @@ html[data-sidebar-replie="true"] .sidebar-bottom .notif-pop { left: 68px; }
     transition: background-color 0.15s ease;
   }
   .mobile-menu-trigger:hover { background: var(--sidebar-active); }
+}
+@media (max-width: 767px) {
   .main {
     margin: 8px;
     border-radius: 12px;
