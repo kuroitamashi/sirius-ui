@@ -115,11 +115,15 @@ export function Icon({ name, size = 20, className, style, ...props }: IconProps)
   const shopifyIcon = resolveShopifyRedesignIcon(name);
   if (shopifyIcon) {
     const isRedesign = shopifyIcon.isNewRedesign;
+    // Le redesign dessine sur 16 (ou 12), les tailles des appelants visent la
+    // grille Polaris de 20 : on centre le dessin dans 20, size 20 donne 16 px.
+    const grid = Number(shopifyIcon.viewBox.split(' ')[2]);
+    const pad = (grid - 20) / 2;
     return (
       <svg
         width={size}
         height={size}
-        viewBox={shopifyIcon.viewBox}
+        viewBox={`${pad} ${pad} 20 20`}
         xmlns="http://www.w3.org/2000/svg"
         className={`sirius-icon ${isRedesign ? 'sirius-icon--shopify-redesign' : ''} ${className || ''}`.trim()}
         style={style}
