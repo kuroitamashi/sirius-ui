@@ -502,12 +502,6 @@ html[data-sidebar-replie="true"] .sidebar-bottom .notif-pop { left: 68px; }
   }
   .mobile-menu-trigger:hover { background: var(--sidebar-active); }
 }
-@media (max-width: 767px) {
-  .main {
-    margin: 8px;
-    border-radius: 12px;
-  }
-}
 
 /* --- Compagnon IA : troisieme colonne de la grille ---
    Il pousse le contenu au lieu de le recouvrir : on doit pouvoir lire la page
