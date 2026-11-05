@@ -56,7 +56,9 @@
 }
 .sidebar-top {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 2px 4px 12px;
+  height: 32px; min-height: 32px;
+  padding: 0 4px;
+  margin-bottom: 12px;
 }
 .sidebar-brand {
   display: flex; align-items: center; gap: 10px;
@@ -589,13 +591,13 @@ html[data-sidebar-replie="true"] .sidebar-bottom .notif-pop { left: 68px; }
 /* Par défaut, toute page occupe la largeur disponible. Le plafonnement est un
    choix explicite, jamais un défaut : on ajoute .page--narrow au cas par cas. */
 .page {
-  padding: 24px; display: grid; gap: 24px; align-content: start;
+  padding: 14px 24px 24px; display: grid; gap: 24px; align-content: start;
   width: 100%;
 }
 /* Gouttière plus étroite sur tablette et téléphone. Ici et pas dans globals.css :
    shell.css est chargé après, sa règle .page l'emportait et le 16 px ne
    s'appliquait jamais. */
-@media (max-width: 1023.98px) { .page { padding: 16px; gap: 16px; } }
+@media (max-width: 1023.98px) { .page { padding: 14px 16px 16px; gap: 16px; } }
 /* Pages « thin » : tout ce qui n'est ni une table d'affichage, ni un tableau
    de bord, ni de l'analytics. Un formulaire ou une fiche n'a rien a gagner a
    s'etaler sur 2000 px ; une table, si. Voir

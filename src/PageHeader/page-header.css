@@ -10,6 +10,7 @@
   width: 100%;
   font-family: inherit;
   box-sizing: border-box;
+  min-height: 32px;
 }
 
 .sirius-page-header__content {
