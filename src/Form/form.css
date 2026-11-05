@@ -205,7 +205,7 @@
 }
 /* une liste ou un champ relié garde sa largeur naturelle, sinon son
    width: 100% écrase le champ principal */
-.sirius-field__connected > :not(.sirius-input-box) {
+.sirius-field__connected > :not(.sirius-input-box):not(.sirius-btn--icon-only) {
   flex: none;
   width: auto;
 }
