@@ -1,6 +1,6 @@
 /* ==========================================================================
    Sirius Forms - Pure Sirius UI Recreation
-   Crisp borders, tactile focus ring, soft error pink #fee8e7 & African CFA styling
+   Crisp borders, tactile focus ring, soft error pink var(--s-color-bg-surface-critical) & African CFA styling
    ========================================================================== */
 
 /* --- Wrapper de champ général --- */
@@ -46,7 +46,7 @@
   align-items: center;
   /* cadre de l'admin de référence : fond blanc, contour porté par l'ombre,
      aucune bordure (sinon trait doublé) ; 32 px comme les boutons */
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   border: 0;
   border-radius: var(--s-border-radius-control);
   box-shadow: var(--s-shadow-input);
@@ -61,7 +61,7 @@
 }
 
 .sirius-input-box:focus-within:not(.sirius-input-box--disabled):not(.sirius-input-box--error) {
-  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px #202020;
+  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px var(--s-color-text);
   outline: none;
 }
 
@@ -74,12 +74,12 @@
 
 /* État Erreur (Rose clair + bordure rouge comme dans Figma) */
 .sirius-input-box--error {
-  background: #fee8e7;
-  box-shadow: 0 0 0 1px #c01025;
+  background: var(--s-color-bg-surface-critical);
+  box-shadow: 0 0 0 1px var(--s-color-text-critical-accent);
 }
 
 .sirius-input-box--error:focus-within {
-  box-shadow: 0 0 0 2px #c01025;
+  box-shadow: 0 0 0 2px var(--s-color-text-critical-accent);
 }
 
 /* --- Éléments internes d'input --- */
@@ -222,7 +222,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #c01025;
+  color: var(--s-color-text-critical-accent);
   font-weight: 500;
   margin-top: 2px;
 }
@@ -259,7 +259,7 @@
   margin: 2px;
   border-radius: 4px;
   border: 0;
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   box-shadow: var(--s-shadow-input-strong);
   display: grid;
   place-items: center;
@@ -275,7 +275,7 @@
 /* focus clavier : l'<input> est caché, on dessine l'anneau sur la case */
 .sirius-checkbox-wrap:has(input:focus-visible) .sirius-checkbox,
 .sirius-radio-wrap:has(input:focus-visible) .sirius-radio {
-  outline: 2px solid #202020;
+  outline: 2px solid var(--s-color-text);
   outline-offset: 2px;
 }
 
@@ -289,7 +289,7 @@
   border-radius: 5px;
   background: var(--s-color-bg-fill-brand-accent);
   box-shadow: var(--s-shadow-choice-checked);
-  color: #ffffff;
+  color: var(--s-color-text-on-accent);
 }
 
 .sirius-checkbox--disabled {
@@ -306,8 +306,8 @@
 
 /* Checkbox Error */
 .sirius-checkbox--error {
-  background: #fee8e7;
-  box-shadow: 0 0 0 1px #c01025;
+  background: var(--s-color-bg-surface-critical);
+  box-shadow: 0 0 0 1px var(--s-color-text-critical-accent);
 }
 
 .sirius-checkbox--error.sirius-checkbox--checked,
@@ -353,7 +353,7 @@
   margin: 2px;
   border-radius: 50%;
   border: 0;
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   box-shadow: var(--s-shadow-input-strong);
   display: grid;
   place-items: center;
@@ -367,7 +367,7 @@
   width: 16px;
   height: 16px;
   margin: 1px;
-  background: radial-gradient(circle, #ffffff 3px, var(--s-color-bg-fill-brand-accent) 3.5px);
+  background: radial-gradient(circle, var(--s-color-bg-surface) 3px, var(--s-color-bg-fill-brand-accent) 3.5px);
   box-shadow: var(--s-shadow-choice-checked);
 }
 
@@ -382,7 +382,7 @@
 }
 
 .sirius-radio--disabled.sirius-radio--checked {
-  background: radial-gradient(circle, #ffffff 3px, var(--sirius-border-hover) 3.5px);
+  background: radial-gradient(circle, var(--s-color-bg-surface) 3px, var(--sirius-border-hover) 3.5px);
   box-shadow: none;
 }
 
@@ -424,21 +424,21 @@
   box-sizing: border-box;
   width: 36px;
   height: 20px;
-  border: 1px solid #b5b5b5;
+  border: 1px solid var(--s-color-input-border);
   border-radius: 9999px;
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   transition: background-color 0.15s ease, border-color 0.15s ease;
   flex-shrink: 0;
 }
 
 .sirius-switch--checked {
-  background: #303030;
-  border-color: #303030;
+  background: var(--s-color-bg-fill-brand-accent);
+  border-color: var(--s-color-bg-fill-brand-accent);
 }
 
 .sirius-switch--disabled {
-  background: #f3f3f3;
-  border-color: #e3e3e3;
+  background: var(--s-color-bg-fill-secondary);
+  border-color: var(--s-color-border);
 }
 
 .sirius-switch__thumb {
@@ -448,24 +448,24 @@
   width: 20px;
   height: 14px;
   border-radius: 9999px;
-  background: #616161;
+  background: var(--s-color-icon-secondary);
   transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease;
 }
 
 .sirius-switch--checked .sirius-switch__thumb {
   transform: translateX(10px);
-  background: #ffffff;
+  background: var(--s-color-text-on-accent);
 }
 .sirius-switch--disabled .sirius-switch__thumb {
-  background: #c9c9c9;
+  background: var(--s-color-text-disabled);
 }
 /* Activé mais inactif : on doit encore lire qu'il est activé */
 .sirius-switch--checked.sirius-switch--disabled {
-  background: #c9c9c9;
-  border-color: #c9c9c9;
+  background: var(--s-color-text-disabled);
+  border-color: transparent;
 }
 .sirius-switch--checked.sirius-switch--disabled .sirius-switch__thumb {
-  background: #ffffff;
+  background: var(--s-color-text-on-accent);
 }
 
 /* --------------------------------------------------------------------------
@@ -486,7 +486,7 @@
   padding: 6px 28px 6px 10px;
   border: 0;
   border-radius: var(--s-border-radius-control);
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   font-family: inherit;
   font-size: 13px;
   line-height: 20px;
@@ -532,7 +532,7 @@
 }
 
 .sirius-select:focus:not(:disabled):not(.sirius-input-box--error) {
-  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px #202020;
+  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px var(--s-color-text);
 }
 
 .sirius-select:disabled {
@@ -543,12 +543,12 @@
 /* l'erreur se redit ici : .sirius-select vient après .sirius-input-box--error
    dans le fichier et écrasait son anneau rouge */
 .sirius-select.sirius-input-box--error {
-  background: #fee8e7;
-  box-shadow: 0 0 0 1px #c01025;
+  background: var(--s-color-bg-surface-critical);
+  box-shadow: 0 0 0 1px var(--s-color-text-critical-accent);
 }
 
 .sirius-select.sirius-input-box--error:focus {
-  box-shadow: 0 0 0 2px #c01025;
+  box-shadow: 0 0 0 2px var(--s-color-text-critical-accent);
 }
 
 .sirius-select-chevron {
@@ -590,7 +590,7 @@
 
 .sirius-stepper__btn:hover {
   background: var(--sirius-surface-active);
-  color: #202020;
+  color: var(--s-color-text);
 }
 
 .sirius-stepper__btn:first-child {
@@ -627,7 +627,7 @@
 }
 
 .sirius-password-toggle:hover {
-  color: #202020;
+  color: var(--s-color-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -636,7 +636,7 @@
 .sirius-drop-area {
   border: 1.5px dashed var(--sirius-border-hover);
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -652,7 +652,7 @@
 .sirius-drop-area:hover,
 .sirius-drop-area--dragover {
   border-color: var(--sirius-primary, #00824c);
-  background: #fbfdfb;
+  background: var(--sirius-primary-surface);
 }
 
 .sirius-drop-area__subtext {
@@ -675,7 +675,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px;
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   border: 1px solid var(--sirius-border);
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);

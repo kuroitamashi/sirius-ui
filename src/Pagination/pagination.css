@@ -15,7 +15,7 @@
   justify-content: center;
   align-items: center;
   padding: 12px 16px;
-  background-color: #ffffff;
+  background-color: var(--s-color-bg-surface);
   border-top: 1px solid var(--sirius-border-subdued, #e1e3e5);
   box-sizing: border-box;
 }
@@ -89,11 +89,11 @@
 
 /* Survol & Clic */
 .sirius-pagination__button:hover:not(:disabled):not(.sirius-pagination__button--disabled) {
-  background-color: #d8dadd;
+  background-color: var(--s-color-bg-fill-secondary-hover);
 }
 
 .sirius-pagination__button:active:not(:disabled):not(.sirius-pagination__button--disabled) {
-  background-color: #cfd1d4;
+  background-color: var(--s-color-bg-fill-secondary-active);
 }
 
 .sirius-pagination__button:focus-visible {

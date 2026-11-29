@@ -83,7 +83,7 @@ export const DropArea: React.FC<DropAreaProps> = ({
           onChange={handleFileChange}
           style={{ display: 'none' }}
         />
-        <Icon name="upload" size={20} style={{ color: '#5c5f62' }} />
+        <Icon name="upload" size={20} style={{ color: 'var(--s-color-icon-secondary)' }} />
       </div>
     );
   }

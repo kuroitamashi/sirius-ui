@@ -39,7 +39,7 @@ export const TextArea: React.FC<TextAreaProps> = ({
             {label}
           </label>
           {maxCharacters && (
-            <span style={{ fontSize: '12px', color: '#6d7175' }}>
+            <span style={{ fontSize: '12px', color: 'var(--s-color-text-secondary)' }}>
               {currentLength}/{maxCharacters}
             </span>
           )}

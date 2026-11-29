@@ -181,7 +181,7 @@ export function SiriusTextField({
         <div className={`sirius-field__label-wrap ${labelHidden ? 'sirius-visually-hidden' : ''}`}>
           <label htmlFor={inputId} className="sirius-field__label">
             {label}
-            {required && <span style={{ color: '#c01025', marginLeft: '3px' }}>*</span>}
+            {required && <span style={{ color: 'var(--s-color-text-critical-accent)', marginLeft: '3px' }}>*</span>}
           </label>
           {labelAction && (
             labelAction.url
