@@ -287,9 +287,9 @@
   height: 16px;
   margin: 1px;
   border-radius: 5px;
-  background: var(--s-color-bg-fill-brand-accent);
+  background: var(--s-choice-checked-bg);
   box-shadow: var(--s-shadow-choice-checked);
-  color: var(--s-color-text-on-accent);
+  color: var(--s-choice-checked-mark);
 }
 
 .sirius-checkbox--disabled {
@@ -424,21 +424,21 @@
   box-sizing: border-box;
   width: 36px;
   height: 20px;
-  border: 1px solid var(--s-color-input-border);
+  border: 1px solid var(--s-switch-off-ring);
   border-radius: 9999px;
-  background: var(--s-color-bg-surface);
+  background: var(--s-switch-off-track);
   transition: background-color 0.15s ease, border-color 0.15s ease;
   flex-shrink: 0;
 }
 
 .sirius-switch--checked {
-  background: var(--s-color-bg-fill-brand-accent);
-  border-color: var(--s-color-bg-fill-brand-accent);
+  background: var(--s-switch-on-track);
+  border-color: var(--s-switch-on-track);
 }
 
 .sirius-switch--disabled {
-  background: var(--s-color-bg-fill-secondary);
-  border-color: var(--s-color-border);
+  background: var(--s-switch-disabled-track);
+  border-color: var(--s-switch-disabled-track);
 }
 
 .sirius-switch__thumb {
@@ -448,24 +448,24 @@
   width: 20px;
   height: 14px;
   border-radius: 9999px;
-  background: var(--s-color-icon-secondary);
+  background: var(--s-switch-off-thumb);
   transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease;
 }
 
 .sirius-switch--checked .sirius-switch__thumb {
   transform: translateX(10px);
-  background: var(--s-color-text-on-accent);
+  background: var(--s-switch-on-thumb);
 }
 .sirius-switch--disabled .sirius-switch__thumb {
-  background: var(--s-color-text-disabled);
+  background: var(--s-switch-disabled-thumb);
 }
 /* Activé mais inactif : on doit encore lire qu'il est activé */
 .sirius-switch--checked.sirius-switch--disabled {
-  background: var(--s-color-text-disabled);
+  background: var(--s-switch-disabled-track);
   border-color: transparent;
 }
 .sirius-switch--checked.sirius-switch--disabled .sirius-switch__thumb {
-  background: var(--s-color-text-on-accent);
+  background: var(--s-switch-on-thumb);
 }
 
 /* --------------------------------------------------------------------------

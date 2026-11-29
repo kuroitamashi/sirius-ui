@@ -35,8 +35,9 @@
 
 .sirius-savebar__card {
   width: min(100% - 48px, 1000px);
-  background: var(--sirius-surface, #ffffff);
-  border: 1px solid var(--sirius-border, #d2d5d8);
+  /* Barre pleine des maquettes Paper : noire en clair, blanche en sombre */
+  background: var(--s-save-bar-bg);
+  border: 0;
   border-radius: var(--sirius-radius-lg, 12px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
   display: flex;
@@ -57,7 +58,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--sirius-text, #202223);
+  color: var(--s-save-bar-text);
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -65,7 +66,8 @@
 }
 
 .sirius-savebar__icon {
-  color: var(--sirius-icon-subdued, #5c5f62);
+  color: var(--s-save-bar-text);
+  opacity: 0.7;
   flex-shrink: 0;
   display: inline-flex;
 }
@@ -86,6 +88,16 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+.sirius-savebar__actions .sirius-btn--plain {
+  background: var(--s-save-bar-discard-bg);
+  color: var(--s-save-bar-text);
+}
+.sirius-savebar__actions .sirius-btn--primary,
+.sirius-savebar__actions .sirius-btn--primary:hover:not(:disabled),
+.sirius-savebar__actions .sirius-btn--primary:active:not(:disabled) {
+  background: var(--s-save-bar-save-bg);
+  color: var(--s-save-bar-save-text);
 }
 
 /* --- Responsive mobile (< 640px) --- */

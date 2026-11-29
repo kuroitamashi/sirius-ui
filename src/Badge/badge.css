@@ -18,8 +18,8 @@
   white-space: nowrap;
   box-sizing: border-box;
   user-select: none;
-  background: rgba(0, 0, 0, 0.06);
-  color: #616161;
+  background: var(--s-badge-neutral-bg);
+  color: var(--s-badge-neutral-text);
 }
 
 .sirius-badge--large {
@@ -50,55 +50,51 @@
    Tons (subdued, par défaut)
    ========================================================================== */
 .sirius-badge--neutral,
-.sirius-badge--subdued {
-  --sirius-badge-accent: #616161;
-  background: rgba(0, 0, 0, 0.06);
-  color: #616161;
+.sirius-badge--subdued,
+.sirius-badge--new {
+  --sirius-badge-accent: var(--s-badge-neutral-accent);
+  background: var(--s-badge-neutral-bg);
+  color: var(--s-badge-neutral-text);
 }
 .sirius-badge--info {
-  --sirius-badge-accent: #0094d5;
-  background: #d5ebff;
-  color: #003a5a;
+  --sirius-badge-accent: var(--s-badge-info-accent);
+  background: var(--s-badge-info-bg);
+  color: var(--s-badge-info-text);
 }
 .sirius-badge--success {
-  --sirius-badge-accent: #047b5d;
-  background: #affebf;
-  color: #014b40;
+  --sirius-badge-accent: var(--s-badge-success-accent);
+  background: var(--s-badge-success-bg);
+  color: var(--s-badge-success-text);
 }
 .sirius-badge--warning {
-  --sirius-badge-accent: #b28400;
-  background: #ffd6a4;
-  color: #5e4200;
+  --sirius-badge-accent: var(--s-badge-warning-accent);
+  background: var(--s-badge-warning-bg);
+  color: var(--s-badge-warning-text);
 }
 .sirius-badge--attention {
-  --sirius-badge-accent: #998a00;
-  background: #ffeb78;
-  color: #4f4700;
+  --sirius-badge-accent: var(--s-badge-attention-accent);
+  background: var(--s-badge-attention-bg);
+  color: var(--s-badge-attention-text);
 }
 .sirius-badge--critical {
-  --sirius-badge-accent: #e22c38;
-  background: #fed1d7;
-  color: #8e0b21;
-}
-.sirius-badge--new {
-  --sirius-badge-accent: #616161;
-  background: rgba(0, 0, 0, 0.06);
-  color: #616161;
+  --sirius-badge-accent: var(--s-badge-critical-accent);
+  background: var(--s-badge-critical-bg);
+  color: var(--s-badge-critical-text);
 }
 .sirius-badge--magic {
-  --sirius-badge-accent: #5700d1;
-  background: #e9e5ff;
-  color: #5700d1;
+  --sirius-badge-accent: var(--s-badge-magic-accent);
+  background: var(--s-badge-magic-bg);
+  color: var(--s-badge-magic-text);
 }
 .sirius-badge--read-only {
-  --sirius-badge-accent: #8a8a8a;
+  --sirius-badge-accent: var(--s-badge-read-only-accent);
   background: transparent;
-  color: #616161;
+  color: var(--s-badge-read-only-text);
 }
 .sirius-badge--enabled {
-  --sirius-badge-accent: #047b5d;
-  background: rgba(0, 0, 0, 0.06);
-  color: var(--s-color-text);
+  --sirius-badge-accent: var(--s-badge-enabled-accent);
+  background: var(--s-badge-enabled-bg);
+  color: var(--s-badge-enabled-text);
 }
 
 /* ==========================================================================
@@ -108,83 +104,53 @@
   --sirius-badge-accent: currentColor;
 }
 .sirius-badge--strong.sirius-badge--neutral {
-  background: #4a4a4a;
-  color: #ffffff;
+  background: var(--s-badge-strong-neutral-bg);
+  color: var(--s-badge-strong-neutral-text);
 }
 .sirius-badge--strong.sirius-badge--info {
-  background: #91d0ff;
-  color: #002133;
+  background: var(--s-badge-strong-info-bg);
+  color: var(--s-badge-strong-info-text);
 }
 .sirius-badge--strong.sirius-badge--success {
-  background: #047b5d;
-  color: #fafffb;
+  background: var(--s-badge-strong-success-bg);
+  color: var(--s-badge-strong-success-text);
 }
 .sirius-badge--strong.sirius-badge--warning {
-  background: #ffb800;
-  color: #251a00;
+  background: var(--s-badge-strong-warning-bg);
+  color: var(--s-badge-strong-warning-text);
 }
 .sirius-badge--strong.sirius-badge--attention {
-  background: #ffe600;
-  color: #332e00;
+  background: var(--s-badge-strong-attention-bg);
+  color: var(--s-badge-strong-attention-text);
 }
 .sirius-badge--strong.sirius-badge--critical {
-  background: #c70a24;
-  color: #fffafb;
+  background: var(--s-badge-strong-critical-bg);
+  color: var(--s-badge-strong-critical-text);
 }
 
 /* ==========================================================================
    Local Senegal Payment Tones (Wave, OM, Cash on Delivery)
    ========================================================================== */
 .sirius-badge--wave {
-  background: #e0f4fe;
-  color: #0284c7;
+  background: var(--s-badge-wave-bg);
+  color: var(--s-badge-wave-text);
 }
 .sirius-badge--strong.sirius-badge--wave {
-  background: #00b2fe;
-  color: #ffffff;
+  background: var(--s-badge-strong-wave-bg);
+  color: var(--s-badge-strong-wave-text);
 }
 
 .sirius-badge--orange_money {
-  background: #ffedd5;
-  color: #ea580c;
+  background: var(--s-badge-om-bg);
+  color: var(--s-badge-om-text);
 }
 .sirius-badge--strong.sirius-badge--orange_money {
-  background: #ff6600;
-  color: #ffffff;
+  background: var(--s-badge-strong-om-bg);
+  color: var(--s-badge-strong-om-text);
 }
 
 .sirius-badge--especes,
 .sirius-badge--cash_on_delivery {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--s-badge-cod-bg);
+  color: var(--s-badge-cod-text);
 }
-
-/* ==========================================================================
-   Thème sombre : mêmes tons, fonds foncés et textes clairs (maquettes Paper,
-   tokens --s-dark-badge-*). Les tons forts gardent leurs couleurs pleines.
-   ========================================================================== */
-[data-theme="dark"] .sirius-badge,
-[data-theme="dark"] .sirius-badge--neutral,
-[data-theme="dark"] .sirius-badge--subdued,
-[data-theme="dark"] .sirius-badge--new,
-[data-theme="dark"] .sirius-badge--read-only {
-  --sirius-badge-accent: rgb(255 255 255 / 0.62);
-  background: rgb(255 255 255 / 0.08);
-  color: rgb(255 255 255 / 0.8);
-}
-[data-theme="dark"] .sirius-badge--enabled {
-  --sirius-badge-accent: #3cc583;
-  background: rgb(255 255 255 / 0.08);
-  color: #ffffff;
-}
-[data-theme="dark"] .sirius-badge--info { --sirius-badge-accent: #5f8cf3; background: #112f6e; color: #bfd2fd; }
-[data-theme="dark"] .sirius-badge--success { --sirius-badge-accent: #3cc583; background: #003d24; color: #bbf7d0; }
-[data-theme="dark"] .sirius-badge--warning { --sirius-badge-accent: #f5a623; background: #4a2600; color: #ffd6a4; }
-[data-theme="dark"] .sirius-badge--attention { --sirius-badge-accent: #f5c518; background: #423100; color: #ffef9d; }
-[data-theme="dark"] .sirius-badge--critical { --sirius-badge-accent: #f87171; background: #4c0614; color: #fecdd3; }
-[data-theme="dark"] .sirius-badge--magic { --sirius-badge-accent: #a78bfa; background: #2e1065; color: #ddd6fe; }
-[data-theme="dark"] .sirius-badge--wave { background: #0c4a6e; color: #7dd3fc; }
-[data-theme="dark"] .sirius-badge--orange_money { background: #431407; color: #fdba74; }
-[data-theme="dark"] .sirius-badge--especes,
-[data-theme="dark"] .sirius-badge--cash_on_delivery { background: #78350f; color: #fcd34d; }
-[data-theme="dark"] .sirius-badge--strong.sirius-badge--neutral { background: rgb(255 255 255 / 0.8); color: #101010; }
