@@ -37,7 +37,7 @@
 
 /* --- Tones --- */
 .sirius-spinner--primary .sirius-spinner__arc {
-  stroke: var(--sirius-primary, #00874e);
+  stroke: var(--s-spinner-arc);
 }
 
 .sirius-spinner--subdued .sirius-spinner__arc {
@@ -49,7 +49,7 @@
 }
 
 .sirius-spinner--inherit .sirius-spinner__track {
-  stroke: var(--s-color-border);
+  stroke: var(--s-spinner-track);
 }
 
 @keyframes sirius-spinner-rotate {

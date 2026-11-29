@@ -126,7 +126,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--s-z-index-overlay);
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: var(--s-modal-backdrop);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   display: flex;

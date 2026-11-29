@@ -9,9 +9,9 @@
   font-weight: 550;
   line-height: 1.2;
   cursor: pointer;
-  background: var(--sirius-surface-subdued);
+  background: var(--s-chip-bg);
   border: 1px solid transparent;
-  color: var(--sirius-text);
+  color: var(--s-chip-text);
   -webkit-tap-highlight-color: transparent;
   outline: none;
   user-select: none;
@@ -20,7 +20,7 @@
 }
 
 .sirius-chip:hover:not(:disabled) {
-  background: var(--sirius-surface-active);
+  background: var(--s-chip-bg-hover);
   border-color: var(--sirius-border);
 }
 
@@ -34,11 +34,12 @@
 }
 
 /* État Actif / Sélectionné (comme dans Figma) */
-.sirius-chip--selected {
-  background: var(--s-color-bg-fill-secondary);
-  color: var(--sirius-text);
+.sirius-chip--selected,
+.sirius-chip--selected:hover:not(:disabled) {
+  background: var(--s-chip-bg-selected);
+  color: var(--s-chip-text-selected);
   font-weight: 650;
-  border-color: var(--sirius-border-hover);
+  border-color: transparent;
 }
 
 /* Variante Outline */

@@ -268,48 +268,30 @@
 
 /* Les cinq nuances de chaque ton */
 .sirius-banner--layout-subdued.sirius-banner--info {
-  --sirius-banner-bg: #d2f6fe;
-  --sirius-banner-btn: #adedfd;
-  --sirius-banner-accent: #00b0de;
-  --sirius-banner-text: #01596f;
-  --sirius-banner-title: #002c38;
+  --sirius-banner-bg: var(--s-banner-info-bg);
+  --sirius-banner-btn: var(--s-banner-info-button);
+  --sirius-banner-accent: var(--s-banner-info-accent);
+  --sirius-banner-text: var(--s-banner-info-text);
+  --sirius-banner-title: var(--s-banner-info-title);
 }
 .sirius-banner--layout-subdued.sirius-banner--success {
-  --sirius-banner-bg: #d4fbdc;
-  --sirius-banner-btn: #b2f3c2;
-  --sirius-banner-accent: #04a36f;
-  --sirius-banner-text: #0b5a42;
-  --sirius-banner-title: #012d21;
+  --sirius-banner-bg: var(--s-banner-success-bg);
+  --sirius-banner-btn: var(--s-banner-success-button);
+  --sirius-banner-accent: var(--s-banner-success-accent);
+  --sirius-banner-text: var(--s-banner-success-text);
+  --sirius-banner-title: var(--s-banner-success-title);
 }
 .sirius-banner--layout-subdued.sirius-banner--warning {
-  --sirius-banner-bg: #ffefd9;
-  --sirius-banner-btn: #ffdcb0;
-  --sirius-banner-accent: #e08c00;
-  --sirius-banner-text: #6e4a00;
-  --sirius-banner-title: #382400;
+  --sirius-banner-bg: var(--s-banner-warning-bg);
+  --sirius-banner-btn: var(--s-banner-warning-button);
+  --sirius-banner-accent: var(--s-banner-warning-accent);
+  --sirius-banner-text: var(--s-banner-warning-text);
+  --sirius-banner-title: var(--s-banner-warning-title);
 }
 .sirius-banner--layout-subdued.sirius-banner--critical {
-  --sirius-banner-bg: #fee8eb;
-  --sirius-banner-btn: #fdd0d6;
-  --sirius-banner-accent: #e22c38;
-  --sirius-banner-text: #8e0b21;
-  --sirius-banner-title: #4c0614;
-}
-
-/* Thème sombre : bandeaux discrets en fonds foncés, textes clairs */
-[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--info {
-  --sirius-banner-bg: #082f45; --sirius-banner-btn: #0c4a6e; --sirius-banner-accent: #38bdf8;
-  --sirius-banner-text: #bae6fd; --sirius-banner-title: #e0f2fe;
-}
-[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--success {
-  --sirius-banner-bg: #052e1c; --sirius-banner-btn: #064e30; --sirius-banner-accent: #3cc583;
-  --sirius-banner-text: #bbf7d0; --sirius-banner-title: #dcfce7;
-}
-[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--warning {
-  --sirius-banner-bg: #3b2405; --sirius-banner-btn: #5a3a0a; --sirius-banner-accent: #f5a623;
-  --sirius-banner-text: #fde2b8; --sirius-banner-title: #fff1dc;
-}
-[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--critical {
-  --sirius-banner-bg: #3d0b12; --sirius-banner-btn: #5c111c; --sirius-banner-accent: #f87171;
-  --sirius-banner-text: #fecdd3; --sirius-banner-title: #ffe4e6;
+  --sirius-banner-bg: var(--s-banner-critical-bg);
+  --sirius-banner-btn: var(--s-banner-critical-button);
+  --sirius-banner-accent: var(--s-banner-critical-accent);
+  --sirius-banner-text: var(--s-banner-critical-text);
+  --sirius-banner-title: var(--s-banner-critical-title);
 }

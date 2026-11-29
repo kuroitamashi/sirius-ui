@@ -1,7 +1,7 @@
 .sirius-progress-bar {
   width: 100%;
   height: 6px;
-  background: var(--sirius-border-subdued);
+  background: var(--s-progress-track);
   border-radius: var(--sirius-radius-full);
   overflow: hidden;
   position: relative;
@@ -17,11 +17,11 @@
 
 .sirius-progress-bar__indicator {
   height: 100%;
-  background: var(--sirius-primary);
+  background: var(--s-progress-fill);
   border-radius: var(--sirius-radius-full);
   transition: width 0.4s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .sirius-progress-bar--success .sirius-progress-bar__indicator {
-  background: var(--sirius-success);
+  background: var(--s-progress-fill-success);
 }
