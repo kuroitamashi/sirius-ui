@@ -12,7 +12,7 @@
 .sirius-tooltip-bubble {
   position: absolute;
   z-index: var(--s-z-index-overlay);
-  background-color: #ffffff;
+  background-color: var(--s-color-bg-surface);
   color: var(--sirius-text);
   padding: 6px 14px;
   border-radius: 8px;
@@ -23,7 +23,7 @@
   box-shadow:
     0 4px 14px rgba(0, 0, 0, 0.12),
     0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--s-color-border-secondary);
   pointer-events: none;
   animation: siriusTooltipFade 0.15s ease-out forwards;
 }
@@ -42,9 +42,9 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  background-color: #ffffff;
+  background-color: var(--s-color-bg-surface);
   transform: rotate(45deg);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--s-color-border-secondary);
   box-sizing: border-box;
 }
 

@@ -49,7 +49,7 @@
 }
 
 .sirius-spinner--inherit .sirius-spinner__track {
-  stroke: rgba(0, 0, 0, 0.12);
+  stroke: var(--s-color-border);
 }
 
 @keyframes sirius-spinner-rotate {

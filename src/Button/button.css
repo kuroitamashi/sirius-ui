@@ -58,29 +58,21 @@
 }
 
 /* --------------------------------------------------------------------------
-   Primary (vert SKS, l'action principale), le seul bouton verni.
-   La bordure reste transparente et le fond la recouvre (background-origin),
-   sinon le dégradé se répète sur le pixel du bord.
+   Primary : l'action principale, à plat. Noir sur fond clair, blanc sur fond
+   sombre (--s-color-bg-fill-brand-accent), comme les maquettes Paper du
+   2026-11. Le vert verni d'avant reste la couleur de la marque, pas celle
+   des boutons.
    -------------------------------------------------------------------------- */
 .sirius-btn--primary {
-  background-color: #00633a;
-  background-image: var(--s-color-button-gradient-bg-fill);
-  background-origin: border-box;
+  background-color: var(--s-color-bg-fill-brand-accent);
   border-color: transparent;
-  box-shadow:
-    var(--s-shadow-button-primary-drop),
-    inset 0 0 .25rem .0625rem #00633a,
-    var(--s-shadow-button-primary-shine);
-  color: var(--s-color-button-primary-text);
+  color: var(--s-color-text-on-accent);
 }
-/* texte grisé au survol, comme la référence ; forcé ici sinon
-   a:hover { color: var(--primary) } l'emporte sur un bouton-lien */
-.sirius-btn--primary:hover:not(:disabled) {
-  background-color: #005431;
-  color: var(--s-color-button-primary-text-hover);
-}
+/* forcé ici sinon a:hover { color: var(--primary) } l'emporte sur un bouton-lien */
+.sirius-btn--primary:hover:not(:disabled),
 .sirius-btn--primary:active:not(:disabled) {
-  background-color: #004427;
+  background-color: var(--s-color-bg-fill-brand-accent-hover);
+  color: var(--s-color-text-on-accent);
 }
 
 /* --------------------------------------------------------------------------
@@ -108,7 +100,7 @@
 .sirius-btn--tertiary,
 .sirius-btn--outline,
 .sirius-btn--white {
-  background-color: #ffffff;
+  background-color: var(--s-color-bg-surface);
   /* contour porté par l'ombre ; la bordure transparente garde les 32 px */
   border-color: transparent;
   box-shadow: var(--s-shadow-button-default);
@@ -118,14 +110,14 @@
 .sirius-btn--tertiary:hover:not(:disabled),
 .sirius-btn--outline:hover:not(:disabled),
 .sirius-btn--white:hover:not(:disabled) {
-  background-color: #f3f4f5;
+  background-color: var(--s-color-bg-surface-hover);
   color: var(--sirius-text, #202223);
 }
 .sirius-btn--default:active:not(:disabled),
 .sirius-btn--tertiary:active:not(:disabled),
 .sirius-btn--outline:active:not(:disabled),
 .sirius-btn--white:active:not(:disabled) {
-  background-color: #e8e9eb;
+  background-color: var(--s-color-bg-surface-active);
   color: var(--sirius-text, #202223);
 }
 

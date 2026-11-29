@@ -57,7 +57,7 @@
   /* --- Surfaces & Plans de fond --- */
   /* Fond de page blanc (décidé le 2026-10-09, comme l'admin de référence) :
      les tableaux s'y posent à plat, leur bande d'en-tête #f7f7f7 s'y voit. */
-  --sirius-bg-app: #ffffff;
+  --sirius-bg-app: var(--s-color-bg-surface);
   --sirius-surface: var(--s-color-bg-surface);
   --sirius-surface-hover: var(--s-color-bg-surface-hover);
   --sirius-surface-subdued: var(--s-color-bg-surface-secondary);
@@ -249,7 +249,6 @@
   /* case cochée : pastille noire légèrement bombée, liseré intérieur et reflet
      blanc en haut (--p-shadow-choice-checked, relevé du 2026-10-09) */
   --s-shadow-choice-checked: 0 .0625rem .0625rem -.03125rem #00000021, inset 0 0 0 .03125rem #00000066, inset 0 .09375rem .125rem -.0625rem #ffffff6b;
-  --s-color-bg-fill-brand-accent: #101010;
   --s-color-button-gradient-bg-fill: radial-gradient(50% 50% at 50% 0%, #ffffff33 0%, #ffffff00 100%), radial-gradient(49.59% 37.11% at 50.41% 101.56%, #ffffff26 0%, #ffffff00 66.46%);
   --s-color-button-primary-text: #ffffff;
   --s-color-button-primary-text-hover: #dddddd;
@@ -404,4 +403,112 @@
 
   /* Ancien nom : sa courbe n'existe pas dans la référence, gardée telle quelle. */
   --sirius-transition: all var(--s-motion-duration-150) cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ==========================================================================
+   Cadre, sidebar et thème sombre (maquettes Paper « SKS Dashboard »,
+   2026-11). Paper nomme les mêmes rôles --s-* en clair et --s-dark-* en
+   sombre : ici, le sombre redéfinit les --s-* sous [data-theme="dark"], posé
+   sur <html> par l'application. Les composants n'ont rien à savoir du thème.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  /* Le cadre : fond derrière la sidebar et autour du contenu */
+  --s-color-bg: #f2f2f2;
+  --s-color-bg-fill-brand: #00824c;
+  --s-color-bg-fill-brand-accent: oklch(14.5% 0 0);
+  --s-color-bg-fill-brand-accent-hover: #1f1f1f;
+  --s-color-text-on-accent: #ffffff;
+  --s-frame-bg: var(--s-color-bg);
+  --s-frame-content-bg: var(--s-color-bg-surface);
+
+  /* Sidebar : posée sur le cadre, sans fond à elle */
+  --s-sidebar-width: 248px;
+  --s-sidebar-row-height: 28px;
+  --s-sidebar-text: var(--s-color-text);
+  --s-sidebar-text-muted: var(--s-color-text-secondary);
+  --s-sidebar-icon: oklch(37.1% 0 0);
+  --s-sidebar-row-hover: rgb(0 0 0 / 0.04);
+  --s-sidebar-row-active: rgb(0 0 0 / 0.08);
+  --s-sidebar-divider: oklch(87% 0 0);
+  --s-sidebar-alert: #ce1f18;
+  --s-sidebar-field-bg: var(--s-color-bg-surface);
+  --s-sidebar-field-shadow: 0 0 0 0.35px #00000014, 0 0 1px #0000000d, 0 1px 2px #0000000f;
+
+  /* Vignette produit : fond blanc dans les deux thèmes (les photos sont
+     détourées sur blanc), liseré adapté au fond */
+  --s-thumbnail-bg: #ffffff;
+  --s-thumbnail-edge: rgb(0 0 0 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --s-color-text: #ffffff;
+  --s-color-text-secondary: rgb(255 255 255 / 0.8);
+  --s-color-text-tertiary: rgb(255 255 255 / 0.62);
+  --s-color-text-disabled: rgb(255 255 255 / 0.38);
+  --s-color-text-link: #8fb2ff;
+  --s-color-text-link-hover: #b3cbff;
+  --s-color-text-critical-accent: #f87171;
+  --s-color-text-success-accent: #3cc583;
+  --s-color-text-caution-accent: #f5c518;
+  --s-color-text-info-accent: #7dd3fc;
+  --s-color-icon: #ffffff;
+  --s-color-icon-secondary: rgb(255 255 255 / 0.62);
+
+  --s-color-bg: oklch(14.5% 0 0);
+  --s-color-bg-surface: oklch(20.5% 0 0);
+  --s-color-bg-surface-hover: rgb(255 255 255 / 0.04);
+  --s-color-bg-surface-secondary: rgb(255 255 255 / 0.04);
+  --s-color-bg-surface-active: rgb(255 255 255 / 0.08);
+  --s-color-bg-surface-selected: rgb(255 255 255 / 0.08);
+  --s-color-bg-surface-critical: #3d0b12;
+  --s-color-bg-surface-success: #003d24;
+  --s-color-bg-surface-warning: #3b2405;
+  --s-color-bg-surface-caution: #423100;
+  --s-color-bg-surface-info: #0c4a6e;
+
+  --s-color-border: rgb(255 255 255 / 0.14);
+  --s-color-border-secondary: rgb(255 255 255 / 0.06);
+  --s-color-border-hover: rgb(255 255 255 / 0.22);
+  --s-color-border-critical-secondary: #7f1d1d;
+  --s-color-border-success: #005431;
+  --s-color-border-caution: #6b5200;
+  --s-color-border-info: #075985;
+  --s-color-input-border: rgb(255 255 255 / 0.3);
+  --s-color-input-border-hover: rgb(255 255 255 / 0.45);
+  --s-color-input-bg-surface-hover: rgb(255 255 255 / 0.04);
+
+  --s-color-bg-fill-secondary: rgb(255 255 255 / 0.08);
+  --s-color-bg-fill-secondary-hover: rgb(255 255 255 / 0.12);
+  --s-color-bg-fill-secondary-active: rgb(255 255 255 / 0.16);
+  --s-color-bg-fill-transparent-hover: rgb(255 255 255 / 0.08);
+  --s-color-bg-fill-transparent-active: rgb(255 255 255 / 0.12);
+  --s-color-bg-fill-brand-accent: #ffffff;
+  --s-color-bg-fill-brand-accent-hover: #f2f2f2;
+  --s-color-text-on-accent: #101010;
+
+  /* Les liserés d'ombre noirs disparaissent sur fond sombre : contours clairs */
+  --s-shadow-100: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --s-shadow-bevel-100: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  --s-shadow-button-default: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --s-shadow-input: 0 0 0 1px rgb(255 255 255 / 0.18);
+  --s-shadow-input-strong: 0 0 0 1px rgb(255 255 255 / 0.3);
+  --s-shadow-home-card: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --s-shadow-home-card-hover: 0 0 0 1px rgb(255 255 255 / 0.14), 0 12px 24px -12px rgb(0 0 0 / 0.6);
+
+  --sirius-primary-surface: rgb(60 197 131 / 0.16);
+  --sirius-primary-border: #005431;
+  --sirius-wave-surface: #0c4a6e; --sirius-wave-text: #7dd3fc; --sirius-wave-border: #075985;
+  --sirius-om-surface: #431407;   --sirius-om-text: #fdba74;   --sirius-om-border: #7c2d12;
+  --sirius-cod-surface: #78350f;  --sirius-cod-text: #fcd34d;  --sirius-cod-border: #92400e;
+
+  --s-sidebar-icon: rgb(255 255 255 / 0.62);
+  --s-sidebar-row-hover: rgb(255 255 255 / 0.04);
+  --s-sidebar-row-active: rgb(255 255 255 / 0.08);
+  --s-sidebar-divider: rgb(255 255 255 / 0.06);
+  --s-sidebar-alert: #d82019;
+  --s-sidebar-field-shadow: none;
+  --s-thumbnail-edge: rgb(255 255 255 / 0.1);
 }

@@ -120,7 +120,7 @@
 }
 
 .sirius-banner__body-container {
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   padding: 12px 14px;
   color: var(--sirius-text);
 }
@@ -129,7 +129,7 @@
    DISPOSITION 2 : CARD (Carte blanche avec squircle badge coloré)
    -------------------------------------------------------------------------- */
 .sirius-banner--layout-card {
-  background: #ffffff;
+  background: var(--s-color-bg-surface);
   border: 1px solid var(--sirius-border);
   border-radius: 8px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -294,4 +294,22 @@
   --sirius-banner-accent: #e22c38;
   --sirius-banner-text: #8e0b21;
   --sirius-banner-title: #4c0614;
+}
+
+/* Thème sombre : bandeaux discrets en fonds foncés, textes clairs */
+[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--info {
+  --sirius-banner-bg: #082f45; --sirius-banner-btn: #0c4a6e; --sirius-banner-accent: #38bdf8;
+  --sirius-banner-text: #bae6fd; --sirius-banner-title: #e0f2fe;
+}
+[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--success {
+  --sirius-banner-bg: #052e1c; --sirius-banner-btn: #064e30; --sirius-banner-accent: #3cc583;
+  --sirius-banner-text: #bbf7d0; --sirius-banner-title: #dcfce7;
+}
+[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--warning {
+  --sirius-banner-bg: #3b2405; --sirius-banner-btn: #5a3a0a; --sirius-banner-accent: #f5a623;
+  --sirius-banner-text: #fde2b8; --sirius-banner-title: #fff1dc;
+}
+[data-theme="dark"] .sirius-banner--layout-subdued.sirius-banner--critical {
+  --sirius-banner-bg: #3d0b12; --sirius-banner-btn: #5c111c; --sirius-banner-accent: #f87171;
+  --sirius-banner-text: #fecdd3; --sirius-banner-title: #ffe4e6;
 }

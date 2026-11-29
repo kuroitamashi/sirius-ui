@@ -70,7 +70,7 @@ export function SiriusNumberField({
         <div className="sirius-field__label-wrap">
           <label htmlFor={id} className="sirius-field__label">
             {label}
-            {required && <span style={{ color: '#c01025', marginLeft: '3px' }}>*</span>}
+            {required && <span style={{ color: 'var(--s-color-text-critical-accent)', marginLeft: '3px' }}>*</span>}
           </label>
         </div>
       )}

@@ -303,7 +303,7 @@
   background-color: inherit;
 }
 .sirius-data-table--fixed-first tbody tr {
-  background-color: #ffffff;
+  background-color: var(--s-color-bg-surface);
 }
 .sirius-data-table--fixed-first thead th:first-child {
   background-color: var(--s-color-bg-surface-secondary);

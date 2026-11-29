@@ -15,7 +15,7 @@
   min-height: 40px;
   padding: 8px 12px;
   box-sizing: border-box;
-  background: #f7f7f7;
+  background: var(--s-color-bg-surface-secondary);
   /* Reprend l'arrondi du conteneur : en tête d'une carte, le fond ne
      déborde pas sur ses coins. */
   border-radius: inherit;
@@ -59,17 +59,17 @@
   padding: 2px 10px;
   border: none;
   box-shadow: none;
-  background: #ebebeb;
-  color: #303030;
+  background: var(--s-color-bg-fill-secondary);
+  color: var(--s-color-text);
   font-size: 12px;
   font-weight: 550;
 }
 .sirius-bulk-actions .sirius-btn.sirius-bulk-actions__btn:hover:not(:disabled) {
-  background: #e0e0e0;
-  color: #303030;
+  background: var(--s-color-bg-fill-secondary-hover);
+  color: var(--s-color-text);
 }
 .sirius-bulk-actions .sirius-btn.sirius-bulk-actions__btn:active:not(:disabled) {
-  background: #d6d6d6;
+  background: var(--s-color-bg-fill-secondary-active);
 }
 .sirius-bulk-actions .sirius-btn.sirius-bulk-actions__btn.sirius-btn--icon-only {
   width: 24px;
@@ -77,7 +77,7 @@
 }
 .sirius-bulk-actions .sirius-btn.sirius-bulk-actions__btn--destructive,
 .sirius-bulk-actions .sirius-btn.sirius-bulk-actions__btn--destructive:hover:not(:disabled) {
-  color: #8e0b21;
+  color: var(--s-color-text-critical-accent);
 }
 
 /* Le compteur : texte nu avec son chevron, gris seulement au survol */
@@ -88,12 +88,12 @@
   border: none;
   box-shadow: none;
   background: transparent;
-  color: #303030;
+  color: var(--s-color-text);
   font-size: 12px;
   font-weight: 550;
 }
 .sirius-bulk-actions .sirius-btn.sirius-bulk-actions__count:hover:not(:disabled) {
-  background: #ebebeb;
+  background: var(--s-color-bg-fill-secondary);
 }
 
 .sirius-bulk-actions__droite {
@@ -101,7 +101,7 @@
   align-items: center;
   flex-shrink: 0;
   font-size: 13px;
-  color: #303030;
+  color: var(--s-color-text);
   white-space: nowrap;
 }
 

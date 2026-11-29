@@ -98,7 +98,7 @@
 .sirius-badge--enabled {
   --sirius-badge-accent: #047b5d;
   background: rgba(0, 0, 0, 0.06);
-  color: #303030;
+  color: var(--s-color-text);
 }
 
 /* ==========================================================================
@@ -158,3 +158,33 @@
   background: #fef3c7;
   color: #b45309;
 }
+
+/* ==========================================================================
+   Thème sombre : mêmes tons, fonds foncés et textes clairs (maquettes Paper,
+   tokens --s-dark-badge-*). Les tons forts gardent leurs couleurs pleines.
+   ========================================================================== */
+[data-theme="dark"] .sirius-badge,
+[data-theme="dark"] .sirius-badge--neutral,
+[data-theme="dark"] .sirius-badge--subdued,
+[data-theme="dark"] .sirius-badge--new,
+[data-theme="dark"] .sirius-badge--read-only {
+  --sirius-badge-accent: rgb(255 255 255 / 0.62);
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.8);
+}
+[data-theme="dark"] .sirius-badge--enabled {
+  --sirius-badge-accent: #3cc583;
+  background: rgb(255 255 255 / 0.08);
+  color: #ffffff;
+}
+[data-theme="dark"] .sirius-badge--info { --sirius-badge-accent: #5f8cf3; background: #112f6e; color: #bfd2fd; }
+[data-theme="dark"] .sirius-badge--success { --sirius-badge-accent: #3cc583; background: #003d24; color: #bbf7d0; }
+[data-theme="dark"] .sirius-badge--warning { --sirius-badge-accent: #f5a623; background: #4a2600; color: #ffd6a4; }
+[data-theme="dark"] .sirius-badge--attention { --sirius-badge-accent: #f5c518; background: #423100; color: #ffef9d; }
+[data-theme="dark"] .sirius-badge--critical { --sirius-badge-accent: #f87171; background: #4c0614; color: #fecdd3; }
+[data-theme="dark"] .sirius-badge--magic { --sirius-badge-accent: #a78bfa; background: #2e1065; color: #ddd6fe; }
+[data-theme="dark"] .sirius-badge--wave { background: #0c4a6e; color: #7dd3fc; }
+[data-theme="dark"] .sirius-badge--orange_money { background: #431407; color: #fdba74; }
+[data-theme="dark"] .sirius-badge--especes,
+[data-theme="dark"] .sirius-badge--cash_on_delivery { background: #78350f; color: #fcd34d; }
+[data-theme="dark"] .sirius-badge--strong.sirius-badge--neutral { background: rgb(255 255 255 / 0.8); color: #101010; }
