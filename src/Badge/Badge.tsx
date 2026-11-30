@@ -23,23 +23,39 @@ export type SiriusBadgeTone =
 
 export type SiriusBadgePip = 'filled' | 'hollow' | 'slashed' | boolean;
 
-export type SiriusBadgeProgress = 'complete' | 'partiallyComplete' | 'incomplete';
+export type SiriusBadgeProgress = 'complete' | 'almostComplete' | 'partiallyComplete' | 'incomplete';
 
-/* Les trois pastilles de progression de Polaris. Elles ne sont pas dans
-   le paquet d'icônes : Polaris les dessine dans son Badge. Tracés repris
-   tels quels, cadre 20x20 comme les autres icônes. */
-const PROGRESS_PATHS: Record<SiriusBadgeProgress, { d: string; evenOdd?: boolean }> = {
-  complete: {
-    d: 'M6 10c0-.93 0-1.395.102-1.776a3 3 0 0 1 2.121-2.122C8.605 6 9.07 6 10 6c.93 0 1.395 0 1.776.102a3 3 0 0 1 2.122 2.122C14 8.605 14 9.07 14 10s0 1.395-.102 1.777a3 3 0 0 1-2.122 2.12C11.395 14 10.93 14 10 14s-1.395 0-1.777-.102a3 3 0 0 1-2.12-2.121C6 11.395 6 10.93 6 10Z',
-  },
-  partiallyComplete: {
-    evenOdd: true,
-    d: 'm8.888 6.014-.017-.018-.02.02c-.253.013-.45.038-.628.086a3 3 0 0 0-2.12 2.122C6 8.605 6 9.07 6 10s0 1.395.102 1.777a3 3 0 0 0 2.121 2.12C8.605 14 9.07 14 10 14c.93 0 1.395 0 1.776-.102a3 3 0 0 0 2.122-2.121C14 11.395 14 10.93 14 10c0-.93 0-1.395-.102-1.776a3 3 0 0 0-2.122-2.122C11.395 6 10.93 6 10 6c-.475 0-.829 0-1.112.014ZM8.446 7.34a1.75 1.75 0 0 0-1.041.94l4.314 4.315c.443-.2.786-.576.941-1.042L8.446 7.34Zm4.304 2.536L10.124 7.25c.908.001 1.154.013 1.329.06a1.75 1.75 0 0 1 1.237 1.237c.047.175.059.42.06 1.329ZM8.547 12.69c.182.05.442.06 1.453.06h.106L7.25 9.894V10c0 1.01.01 1.27.06 1.453a1.75 1.75 0 0 0 1.237 1.237Z',
-  },
-  incomplete: {
-    evenOdd: true,
-    d: 'M8.547 12.69c.183.05.443.06 1.453.06s1.27-.01 1.453-.06a1.75 1.75 0 0 0 1.237-1.237c.05-.182.06-.443.06-1.453s-.01-1.27-.06-1.453a1.75 1.75 0 0 0-1.237-1.237c-.182-.05-.443-.06-1.453-.06s-1.27.01-1.453.06A1.75 1.75 0 0 0 7.31 8.547c-.05.183-.06.443-.06 1.453s.01 1.27.06 1.453a1.75 1.75 0 0 0 1.237 1.237ZM6.102 8.224C6 8.605 6 9.07 6 10s0 1.395.102 1.777a3 3 0 0 0 2.122 2.12C8.605 14 9.07 14 10 14s1.395 0 1.777-.102a3 3 0 0 0 2.12-2.121C14 11.395 14 10.93 14 10c0-.93 0-1.395-.102-1.776a3 3 0 0 0-2.121-2.122C11.395 6 10.93 6 10 6c-.93 0-1.395 0-1.776.102a3 3 0 0 0-2.122 2.122Z',
-  },
+/* Icônes d'avancement, reprises du design system Paper (« Avec progression ») :
+   pointillés (pas commencé), moitié (en cours), trois quarts (presque fini),
+   plein (terminé). Cadre 16x16, tracées en currentColor, donc à la couleur
+   d'accent du ton. */
+const TRAIT = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.25, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+const POINTILLES = [
+  'M8.978 1.827A6.25 6.25 0 0 1 10.641 2.336', 'M12.419 3.581A6.25 6.25 0 0 1 13.466 4.97',
+  'M14.173 7.022A6.25 6.25 0 0 1 14.203 8.762', 'M13.569 10.837A6.25 6.25 0 0 1 12.571 12.262',
+  'M10.837 13.569A6.25 6.25 0 0 1 9.193 14.135', 'M7.022 14.173A6.25 6.25 0 0 1 5.359 13.664',
+  'M3.581 12.419A6.25 6.25 0 0 1 2.534 11.03', 'M1.827 8.978A6.25 6.25 0 0 1 1.797 7.238',
+  'M2.431 5.163A6.25 6.25 0 0 1 3.429 3.738', 'M5.163 2.431A6.25 6.25 0 0 1 6.807 1.865',
+];
+function ProgressIcon({ progress }: { progress: SiriusBadgeProgress }) {
+  return (
+    <svg viewBox="-2 -2 20 20" width={16} height={16} aria-hidden="true" focusable="false">
+      {progress === 'incomplete' && POINTILLES.map((d) => <path key={d} d={d} {...TRAIT} />)}
+      {(progress === 'partiallyComplete' || progress === 'almostComplete') && <circle cx="8" cy="8" r="6.25" {...TRAIT} />}
+      {progress === 'partiallyComplete' && <path d="M8 8L8 4.25A3.75 3.75 0 0 1 8 11.75Z" fill="currentColor" />}
+      {progress === 'almostComplete' && <path d="M8 8L8 4.25A3.75 3.75 0 1 1 4.25 8Z" fill="currentColor" />}
+      {progress === 'complete' && <circle cx="8" cy="8" r="6.875" fill="currentColor" />}
+    </svg>
+  );
+}
+
+/* Les étapes de livraison portent leur avancement d'office ; `progress` passé
+   au badge reste prioritaire. */
+const KIND_PROGRESS: Record<string, SiriusBadgeProgress> = {
+  a_traiter: 'incomplete',
+  en_preparation: 'partiallyComplete',
+  expediee: 'almostComplete',
+  livree: 'complete',
 };
 
 /* Ancienne prop `pip` : même idée, autres noms. */
@@ -61,11 +77,12 @@ const LABELS: Record<string, string> = {
   annulee: 'Annulée',
   cancelled: 'Annulée',
   a_traiter: 'À traiter',
+  en_preparation: 'En préparation',
   expediee: 'Expédiée',
   livree: 'Livrée',
   wave: 'Wave',
   orange_money: 'Orange Money',
-  especes: 'Espèces à la livraison',
+  especes: 'À la livraison',
   cash_on_delivery: 'Espèces',
   starter: 'Starter',
   premium: 'Premium',
@@ -107,6 +124,8 @@ function resolveTone(kind: string): SiriusBadgeTone {
     case 'created':
     case 'gele':
       return 'attention';
+    case 'en_preparation':
+      return 'warning';
     case 'retard':
     case 'en_retard':
     case 'due':
@@ -149,7 +168,7 @@ export interface SiriusBadgeProps {
   variant?: 'subdued' | 'strong';
   /** `medium` (20px de haut, par défaut) ou `large` (24px) */
   size?: 'medium' | 'large';
-  /** Pastille d'avancement à gauche, façon Polaris */
+  /** Icône d'avancement à gauche (pointillés, moitié, trois quarts, plein) */
   progress?: SiriusBadgeProgress;
   /** @deprecated Utiliser `progress`. filled = complete, slashed = partiallyComplete, hollow = incomplete */
   pip?: SiriusBadgePip;
@@ -174,16 +193,11 @@ export function SiriusBadge({
   const effectiveTone = tone ?? (kind ? resolveTone(kind) : 'neutral');
   const label = children ?? (kind ? LABELS[kind] ?? kind : '');
   const effectiveProgress =
-    progress ?? (pip ? PIP_TO_PROGRESS[String(pip)] : hasPip ? 'complete' : undefined);
+    progress ?? (pip ? PIP_TO_PROGRESS[String(pip)] : hasPip ? 'complete' : kind ? KIND_PROGRESS[kind] : undefined);
 
   let prefix: React.ReactNode = null;
   if (effectiveProgress) {
-    const { d, evenOdd } = PROGRESS_PATHS[effectiveProgress];
-    prefix = (
-      <svg viewBox="0 0 20 20" width={20} height={20} fill="currentColor" aria-hidden="true" focusable="false">
-        <path d={d} fillRule={evenOdd ? 'evenodd' : undefined} />
-      </svg>
-    );
+    prefix = <ProgressIcon progress={effectiveProgress} />;
   } else if (icon) {
     prefix = typeof icon === 'string' ? <Icon name={icon as IconName} size={20} /> : icon;
   }
@@ -201,7 +215,11 @@ export function SiriusBadge({
         .filter(Boolean)
         .join(' ')}
     >
-      {prefix && <span className="sirius-badge__icon">{prefix}</span>}
+      {prefix && (
+        <span className={effectiveProgress ? 'sirius-badge__icon sirius-badge__icon--progress' : 'sirius-badge__icon'}>
+          {prefix}
+        </span>
+      )}
       {label}
     </span>
   );

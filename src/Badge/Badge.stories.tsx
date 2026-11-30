@@ -56,9 +56,10 @@ function Taille({ size }: { size: 'medium' | 'large' }) {
       <Rangee size={size} />
       <p style={titre}>Ton et progression</p>
       <div style={{ display: 'grid', gap: 8 }}>
-        <Rangee size={size} progress="complete" />
-        <Rangee size={size} progress="partiallyComplete" />
         <Rangee size={size} progress="incomplete" />
+        <Rangee size={size} progress="partiallyComplete" />
+        <Rangee size={size} progress="almostComplete" />
+        <Rangee size={size} progress="complete" />
       </div>
       <p style={titre}>Ton et icône</p>
       <Rangee size={size} icon="alert-circle" />

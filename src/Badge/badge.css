@@ -45,6 +45,17 @@
 .sirius-badge--large .sirius-badge__icon {
   margin: 0 4px 0 -2px;
 }
+/* Icône d'avancement (maquette Paper « Avec progression ») : 16px, 4px du
+   bord gauche et 4px avant le libellé, sans changer la hauteur du badge. */
+.sirius-badge__icon--progress,
+.sirius-badge--large .sirius-badge__icon--progress {
+  margin: 0 4px 0 -4px;
+}
+.sirius-badge__icon--progress svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+}
 
 /* ==========================================================================
    Tons (subdued, par défaut)

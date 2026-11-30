@@ -61,7 +61,7 @@
 }
 
 .sirius-input-box:focus-within:not(.sirius-input-box--disabled):not(.sirius-input-box--error) {
-  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px var(--s-color-text);
+  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px var(--s-field-ring-focus);
   outline: none;
 }
 
@@ -532,7 +532,7 @@
 }
 
 .sirius-select:focus:not(:disabled):not(.sirius-input-box--error) {
-  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px var(--s-color-text);
+  box-shadow: var(--s-shadow-input-drop), 0 0 0 2px var(--s-field-ring-focus);
 }
 
 .sirius-select:disabled {
@@ -741,3 +741,6 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+
+/* Le champ de recherche a sa propre croix : on cache celle du navigateur. */
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
