@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--sirius-border);
+  /* Pas de trait : la fenêtre est à plat comme les cartes (Paper, page Modal). */
   background-color: var(--s-color-bg-surface);
   min-height: 52px;
   box-sizing: border-box;
@@ -110,7 +110,6 @@
   align-items: center;
   justify-content: flex-end;
   padding: 14px 20px;
-  border-top: 1px solid var(--sirius-border);
   background-color: var(--s-color-bg-surface);
   box-sizing: border-box;
 }
