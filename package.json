@@ -1,6 +1,6 @@
 {
   "name": "@kuroitamashi/sirius-ui",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Modern, high-performance Design System built with React and TypeScript.",
   "main": "./src/index.ts",
   "module": "./src/index.ts",
