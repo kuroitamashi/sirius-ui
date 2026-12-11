@@ -7,7 +7,7 @@
    ========================================================================== */
 
 .sirius-filters {
-  --filters-valeurs-bg: var(--s-color-bg-surface-info);
+  --filters-valeurs-bg: var(--s-filters-chip-value-bg);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -51,16 +51,18 @@
 .sirius-filters__etiquette {
   display: inline-flex;
   align-items: stretch;
+  align-self: center;
   max-width: 100%;
-  min-height: 24px;
-  border-radius: var(--s-border-radius-200);
-  overflow: hidden;
+  min-height: var(--s-filters-chip-height);
+  font-size: 12px;
+  line-height: 16px;
   color: var(--sirius-text);
 }
 
 .sirius-filters__etiquette-ouvrir {
   display: inline-flex;
   align-items: stretch;
+  gap: 2px;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -79,8 +81,9 @@
 .sirius-filters__etiquette-nom {
   display: flex;
   align-items: center;
-  padding: 0 6px;
-  background: var(--s-color-bg-fill-secondary);
+  padding: 2px 4px 2px 6px;
+  border-radius: 8px 2px 2px 8px;
+  background: var(--s-filters-chip-name-bg);
   white-space: nowrap;
 }
 
@@ -88,8 +91,10 @@
   align-content: center;
   overflow: hidden;
   min-width: 0;
-  padding: 0 6px;
+  padding: 2px 6px 2px 4px;
+  border-radius: 2px 8px 8px 2px;
   background: var(--filters-valeurs-bg);
+  color: var(--s-filters-chip-value-text);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -99,19 +104,20 @@
   place-items: center;
   padding: 0 6px 0 0;
   border: 0;
+  border-radius: 0 8px 8px 0;
   background: var(--filters-valeurs-bg);
-  color: var(--sirius-text);
+  color: var(--s-filters-chip-remove);
   cursor: pointer;
 }
 
 /* La croix prend la place de la marge droite du texte. */
 .sirius-filters__etiquette:is(:hover, :focus-within) .sirius-filters__etiquette-retirer { display: grid; }
-.sirius-filters__etiquette:is(:hover, :focus-within):has(.sirius-filters__etiquette-retirer) .sirius-filters__etiquette-valeurs { padding-right: 2px; }
+.sirius-filters__etiquette:is(:hover, :focus-within):has(.sirius-filters__etiquette-retirer) .sirius-filters__etiquette-valeurs { padding-right: 2px; border-radius: 2px 0 0 2px; }
 
 /* Sans survol (écran tactile), la croix reste visible. */
 @media (hover: none) {
   .sirius-filters__etiquette-retirer { display: grid; }
-  .sirius-filters__etiquette:has(.sirius-filters__etiquette-retirer) .sirius-filters__etiquette-valeurs { padding-right: 2px; }
+  .sirius-filters__etiquette:has(.sirius-filters__etiquette-retirer) .sirius-filters__etiquette-valeurs { padding-right: 2px; border-radius: 2px 0 0 2px; }
 }
 
 .sirius-filters__etiquette-retirer:focus-visible {
@@ -121,7 +127,7 @@
 
 .sirius-filters__etiquette:hover:not(:has(:disabled)) .sirius-filters__etiquette-nom,
 .sirius-filters__etiquette--ouverte .sirius-filters__etiquette-nom {
-  background: var(--s-color-bg-fill-secondary-hover);
+  background: var(--s-filters-chip-name-bg-hover);
 }
 
 

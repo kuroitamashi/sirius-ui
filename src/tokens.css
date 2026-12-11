@@ -756,8 +756,10 @@
   --s-table-row-hover: var(--s-color-bg-surface-hover);
   --s-table-row-selected: var(--s-color-bg-surface-selected);
   --s-table-separator: var(--s-color-border-secondary);
-  --s-filters-chip-name-bg: var(--s-color-bg-fill-secondary);
+  --s-filters-chip-name-bg: #f2f2f2;
   --s-filters-chip-value-bg: var(--s-color-bg-surface-info);
+  --s-filters-chip-value-text: #01246f;
+  --s-filters-chip-remove: #001b53;
   --s-menu-bg: var(--s-color-bg-surface);
   --s-menu-row-hover: var(--s-color-bg-surface-selected);
   --s-menu-key-bg: var(--s-color-bg-fill-secondary);
@@ -769,7 +771,7 @@
   --s-menu-separator: var(--s-color-border-secondary);
   --s-menu-destructive: var(--s-color-text-critical-accent);
   --s-menu-destructive-hover: var(--s-color-bg-surface-critical);
-  --s-filters-chip-name-bg-hover: var(--s-color-bg-fill-secondary-hover);
+  --s-filters-chip-name-bg-hover: #e3e3e3;
   --s-pagination-label: var(--s-color-text);
   --s-pagination-divider: var(--s-color-border);
   --s-bulk-bg: var(--s-color-bg-surface-secondary);
@@ -1030,7 +1032,7 @@
   --s-table-header-height: var(--s-space-800);
   --s-table-row-height: var(--s-space-1000);
   --s-table-cell-padding: var(--s-space-150);
-  --s-filters-chip-height: var(--s-space-600);
+  --s-filters-chip-height: var(--s-space-500);
   --s-menu-row-height: var(--s-space-700);
   --s-menu-padding: var(--s-space-150);
   --s-modal-padding: var(--s-space-500);
@@ -1293,6 +1295,8 @@
   --s-dark-table-separator: var(--s-dark-color-border-secondary);
   --s-dark-filters-chip-name-bg: var(--s-dark-color-bg-fill-secondary);
   --s-dark-filters-chip-value-bg: var(--s-dark-color-bg-surface-info);
+  --s-dark-filters-chip-value-text: var(--s-dark-color-text-info-accent);
+  --s-dark-filters-chip-remove: var(--s-dark-color-text-info-accent);
   --s-dark-menu-bg: var(--s-dark-color-bg-surface);
   --s-dark-menu-row-hover: var(--s-dark-color-bg-surface-selected);
   --s-dark-menu-key-bg: var(--s-dark-color-bg-fill-secondary);
@@ -1632,6 +1636,8 @@
   --s-table-separator: var(--s-dark-table-separator);
   --s-filters-chip-name-bg: var(--s-dark-filters-chip-name-bg);
   --s-filters-chip-value-bg: var(--s-dark-filters-chip-value-bg);
+  --s-filters-chip-value-text: var(--s-dark-filters-chip-value-text);
+  --s-filters-chip-remove: var(--s-dark-filters-chip-remove);
   --s-menu-bg: var(--s-dark-menu-bg);
   --s-menu-row-hover: var(--s-dark-menu-row-hover);
   --s-menu-key-bg: var(--s-dark-menu-key-bg);
